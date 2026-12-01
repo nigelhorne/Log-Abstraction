@@ -27,7 +27,7 @@ WriteMakefile(
 		# Params::Get (via Config::Abstraction) uses autodie qw(:all) but
 		# doesn't declare IPC::System::Simple, which that needs
 		'IPC::System::Simple' => 0,
-		'JSON::PP' => 0,
+		'JSON::MaybeXS' => 0,
 		'Log::Log4perl' => 0,
 		'Params::Get' => 0.15,
 		'parent' => 0,	# the Log::Abstraction::Backend::* classes

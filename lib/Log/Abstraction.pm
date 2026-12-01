@@ -1387,7 +1387,7 @@ sub _check_producer :Private {
 # ---------------------------------------------------------------------------
 # _to_json -- encode a data structure as a compact, canonical JSON string
 #
-# Purpose:      One place to build and use the cached JSON::PP encoder, for
+# Purpose:      One place to build and use the cached JSON::MaybeXS encoder, for
 #               format => 'json' lines and for reference-valued fields.
 # Entry:        $data -- a reference to encode.
 # Exit:         Returns a character string (not UTF-8 bytes).  Falls back to
@@ -1398,10 +1398,10 @@ sub _check_producer :Private {
 #               encoded as null.
 # ---------------------------------------------------------------------------
 sub _to_json :Private {
-	my ($data) = @_;
+	my $data = $_[0];
 
-	require JSON::PP;
-	$json_encoder ||= JSON::PP->new->canonical(1)->allow_blessed(1)->allow_unknown(1);
+	require JSON::MaybeXS;
+	$json_encoder ||= JSON::MaybeXS->new->canonical(1)->allow_blessed(1)->allow_unknown(1);
 	my $json = eval { $json_encoder->encode($data) };
 	return $json // "$data";
 }
@@ -1417,7 +1417,7 @@ sub _to_json :Private {
 # Notes:        A pure function (no $self), called as _field_string($value).
 # ---------------------------------------------------------------------------
 sub _field_string :Private {
-	my ($value) = @_;
+	my $value = $_[0];
 
 	return '' unless defined($value);
 	return "$value" if(!ref($value) || Scalar::Util::blessed($value));

@@ -8,7 +8,7 @@ requires 'ExtUtils::MakeMaker', '6.64';   # Minimum version for TEST_REQUIRES
 requires 'File::Basename';
 requires 'IO::Handle';   # autoflush on open log files
 requires 'IPC::System::Simple';
-requires 'JSON::PP';
+requires 'JSON::MaybeXS';
 requires 'Log::Log4perl';
 requires 'POSIX';
 requires 'Params::Get', '0.15';
