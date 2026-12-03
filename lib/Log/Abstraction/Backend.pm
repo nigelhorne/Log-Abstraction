@@ -159,8 +159,9 @@ reference built by C<Log::Abstraction> for each message:
                the logger's format
   write        write a line to a path (which it checks) or a handle:
                $event->{write}->($target, $line)
-  failed       say that the message couldn't be delivered, to be told to
-               the other backends: $event->{failed}->($backend, $why)
+  failed       say something about delivery, to be told to the other
+               backends: $event->{failed}->($backend, $what, $level),
+               $level being 'error' if not given
   urgent       true for such a report, which min_interval doesn't delay
   send_email, hold_email   send or keep for later an email:
                $event->{send_email}->(\%sendmail, $body)
@@ -180,9 +181,10 @@ Subclasses must override this.
 =head4 Output
 
   None.  The base class's emit() croaks "<class>: emit() is not
-  implemented"; a subclass's sends the message.  A failed delivery is
-  carped, not fatal; a configuration error (e.g. an invalid sendmail
-  host) still croaks.
+  implemented"; a subclass's sends the message.  A failed delivery is not
+  fatal: it is reported to the other backends (syslog, CODE and object
+  loggers), carped, or, for files and handles, ignored.  A configuration
+  error (e.g. an invalid sendmail host) still croaks.
 
 =cut
 
@@ -197,16 +199,71 @@ sub emit {
 sub _reason {
 	my (undef, $error) = @_;
 
-	$error = "$error";
-	$error =~ s/ at \S[^\n]*? line \d+.*//s;
-	$error =~ s/\s*\n\s*/ /g;
-	$error =~ s/\s+\z//;
-	return $error;
+	# An exception object's stringification can itself die
+	my $text = eval { local $SIG{__DIE__}; "$error" };
+	$text //= 'an unprintable ' . (ref($error) || 'error');
+
+	$text =~ s/ at \S[^\n]*? line \d+.*//s;
+	$text =~ s/\s*\n\s*/ /g;
+	$text =~ s/\s+\z//;
+	return $text;
 }
 
-# Run the program's own logger (a CODE reference or an object).  If it dies,
-# that is reported once, until a call succeeds, and the other backends still
-# get the message
+# Carp about a delivery failure.  This mustn't stop the program: a __WARN__
+# handler can die, and so can joining an exception object into the message.
+# Pass a copy of $@, which entering the eval clears
+sub _carp {
+	shift;
+
+	eval {
+		local $SIG{__DIE__};
+		Carp::carp(@_);
+	};
+	return;
+}
+
+# A delivery failed: count it in the logger's $flag, and tell the other
+# backends about the first one until a delivery succeeds
+sub _failed {
+	my ($self, $logger, $flag, $event, $why) = @_;
+
+	$event->{'failed'}->($self, $why) unless($logger->{$flag}++);
+	return;
+}
+
+# A delivery succeeded: if any had failed, say how many messages were lost
+sub _succeeded {
+	my ($self, $logger, $flag, $event, $what) = @_;
+
+	my $lost = delete($logger->{$flag}) or return;
+	$event->{'failed'}->($self, "$what working again: $lost message(s) were not delivered", 'warn');
+	return;
+}
+
+# ---------------------------------------------------------------------------
+# _call_logger -- run the program's own logger (a CODE reference or object)
+#
+# Purpose:      A logger that dies must not stop the program, nor keep the
+#               message from the other backends.
+# Entry:        $self   -- the backend.
+#               $logger -- the Log::Abstraction object.
+#               $event  -- the message being delivered.
+#               $what   -- what to call the logger in a report.
+#               $call   -- a code reference that makes the call.
+# Exit:         Returns nothing.
+# Side effects: Reports a first failure, and a recovery, through
+#               $event->{failed}.
+#
+# Pseudocode:
+#   FUNCTION _call_logger(self, logger, event, what, call)
+#     (eval, with no __DIE__ handler) call()
+#     IF it succeeded:
+#       IF earlier calls had failed: report how many messages were lost
+#     ELSE:
+#       IF this is the first failure since a success: report why
+#       count the failure
+#   END FUNCTION
+# ---------------------------------------------------------------------------
 sub _call_logger {
 	my ($self, $logger, $event, $what, $call) = @_;
 
@@ -216,12 +273,10 @@ sub _call_logger {
 		1;
 	};
 	if($ok) {
-		delete $logger->{'_logger_failed'};
+		$self->_succeeded($logger, '_logger_failed', $event, "$what logger");
 	} else {
 		my $error = $@;
-		if(!$logger->{'_logger_failed'}++) {
-			$event->{'failed'}->($self, "$what logger failed: " . $self->_reason($error));
-		}
+		$self->_failed($logger, '_logger_failed', $event, "$what logger failed: " . $self->_reason($error));
 	}
 	return;
 }

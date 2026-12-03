@@ -6,7 +6,6 @@ use warnings;
 
 use parent 'Log::Abstraction::Backend';
 
-use Carp ();
 use Readonly ();
 
 our $VERSION = '0.42';
@@ -68,7 +67,10 @@ sub emit {
 		);
 		1;
 	};
-	Carp::carp(ref($logger), ": Log::Dispatch failed: $@") if(!$ok);
+	if(!$ok) {
+		my $error = $@;
+		$self->_carp(ref($logger), ': Log::Dispatch failed: ', $error);
+	}
 }
 
 =head1 AUTHOR

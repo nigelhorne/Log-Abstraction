@@ -104,15 +104,12 @@ WriteMakefile(
 		}, resources => {
 			homepage => 'https://metacpan.org/pod/Log::Abstraction',
 			repository => {
-				repository => 'https://github.com/nigelhorne/Log-Abstraction',
 				type => 'git',
-				url => 'git://github.com/nigelhorne/Log-Abstraction.git',
+				url => 'https://github.com/nigelhorne/Log-Abstraction.git',
 				web => 'https://github.com/nigelhorne/Log-Abstraction'
 			}, bugtracker => {
 				mailto => 'bug-Log-Abstraction@rt.cpan.org',
-				url => 'https://rt.cpan.org/Public/Dist/Display.html?Name=Log-Abstraction',
 				web => 'https://rt.cpan.org/Public/Dist/Display.html?Name=Log-Abstraction',
-				# url => 'https://github.com/nigelhorne/Log-Abstraction/issues',
 				# web => 'https://github.com/nigelhorne/Log-Abstraction/issues'
 			}
 		},

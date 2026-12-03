@@ -125,8 +125,11 @@ sub emit {
 	# the warning.
 	if(eval { local $SIG{__DIE__}; $self->_send($self->{'socket'}, %entry); 1 }) {
 		delete $logger->{'_journald_failed'};
-	} elsif(!$logger->{'_journald_failed'}++) {
-		Carp::carp(ref($logger), ": journald send failed: $@");
+	} else {
+		my $error = $@;
+		if(!$logger->{'_journald_failed'}++) {
+			$self->_carp(ref($logger), ': journald send failed: ', $error);
+		}
 	}
 }
 

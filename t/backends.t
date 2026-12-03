@@ -136,11 +136,53 @@ subtest 'a syslog failure goes to the other backends' => sub {
 	is_deeply(\@warnings, [], 'no carp');
 
 	$up = 1;
+	@array = ();
 	$log->warn('works');
+	is_deeply(\@array, [
+		{ level => 'warn', message => 'works' },
+		{ level => 'warn', message => 'syslog working again: 2 message(s) were not delivered' },
+	], 'the number lost is reported on recovery');
+
 	$up = 0;
 	@array = ();
 	$log->warn('again');
 	is($array[-1]{'message'}, $report, 'reported again after a success');
+};
+
+subtest 'nothing about a failure stops the program' => sub {
+	{ package Local::Unprintable; use overload '""' => sub { die "no string\n" }, bool => sub { 1 } }
+	local $SIG{__WARN__} = sub { die @_ };
+	local $SIG{__DIE__} = sub { };
+	my @array;
+
+	my $log = Log::Abstraction->new(logger => sub { die bless({}, 'Local::Unprintable') }, array => \@array);
+	my $top = Log::Abstraction->new(logger => sub { die bless({}, 'Local::Unprintable') });
+	lives_ok(sub { $top->warn('x') }, 'an exception that cannot be stringified');
+	like($top->messages()->[-1]{'message'}, qr/^code logger failed: an unprintable Local::Unprintable/, 'is described');
+
+	open my $closed, '>', \my $buffer;
+	close $closed;
+	lives_ok(sub { Log::Abstraction->new(fd => $closed)->warn('x') }, 'a closed fd');
+
+	my $g = mock_scoped 'Log::Abstraction::Backend::Journald::_send' => sub { die "gone\n" };
+	lives_ok(sub { Log::Abstraction->new(logger => { journald => {} })->warn('x') }, 'journald carp');
+
+	{ package Local::BadDispatch; sub new { bless {}, shift } sub log { die "broke\n" } }
+	lives_ok(sub { Log::Abstraction->new(logger => { log_dispatch => Local::BadDispatch->new() })->warn('x') },
+		'Log::Dispatch carp');
+};
+
+subtest 'a CODE logger recovering says how many were lost' => sub {
+	my $down = 1;
+	my @got;
+	local $SIG{__WARN__} = sub { };
+	my $file = '';
+	open my $fh, '>', \$file;
+	my $log = Log::Abstraction->new(logger => sub { die "down\n" if($down); push @got, $_[0] }, fd => { fd => $fh, format => '%level% %message%' });
+	$log->error($_) for 1..3;
+	$down = 0;
+	$log->error(4);
+	like($file, qr/\nWARN code logger working again: 3 message\(s\) were not delivered\n/, 'counted');
 };
 
 subtest 'setlogsock and openlog failures are trapped too' => sub {
@@ -194,11 +236,12 @@ subtest 'syslog failure report: nowhere to go, redaction, clones' => sub {
 	like("@warnings", qr/couldn't report that failure: .*Invalid SMTP host/s, 'says why');
 	like("@warnings", qr/syslog failed: secret down/, 'and what');
 
-	$log = Log::Abstraction->new(logger => { syslog => { type => [ 'udp', 'tcp' ] }, array => \@array },
+	$log = Log::Abstraction->new(logger => { syslog => { type => [ 'udp', 'tcp' ], timeout => 9 }, array => \@array },
 		redact => 'secret', script_name => 'test');
 	@array = ();
 	$log->warn('x');
 	like($array[-1]{'message'}, qr/^syslog failed: \[REDACTED\] down .*using type=udp\/tcp,/, 'redacted; list of types');
+	unlike($array[-1]{'message'}, qr/timeout/, 'only where the daemon is, not other settings');
 
 	@array = ();
 	$log->new()->warn('y');

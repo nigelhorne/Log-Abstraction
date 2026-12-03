@@ -4,6 +4,9 @@
 #             Windows (catches byte-count and line-ending bugs on Linux)
 #   ivsize4 - the suite on a 32-bit perl without 64-bit integers, a CPAN
 #             Testers target where pack('Q') dies (RT#181461)
+#   json    - the suite with each JSON encoder JSON::MaybeXS can choose,
+#             other than its first choice
+#   minimal - the suite without the recommended modules
 name: Portability
 permissions:
   contents: read
@@ -71,3 +74,78 @@ jobs:
             cpanm --notest Test::Most
             prove -l t/
           '
+
+  json:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - backend: JSON::XS
+            hide: '^Cpanel/JSON/XS\.pm$'
+          - backend: JSON::PP
+            hide: '^(?:Cpanel/)?JSON/XS\.pm$'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Perl
+        uses: shogo82148/actions-setup-perl@v1.44.2
+        with:
+          perl-version: '5.40'
+
+      - name: Install dependencies
+        run: |
+          cpanm --notest --installdeps .
+          cpanm --notest Test::Most JSON::XS
+
+      # JSON::MaybeXS has no setting to choose an encoder, so hide the ones
+      # it would prefer
+      - name: Run tests with ${{ matrix.backend }}
+        env:
+          HIDE: ${{ matrix.hide }}
+          WANT: ${{ matrix.backend }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hide"
+          cat > "$RUNNER_TEMP/hide/HideModules.pm" <<'EOF'
+          package HideModules;
+          unshift @INC, sub { die "Can't locate $_[1] in \@INC (hidden)\n" if $_[1] =~ /$ENV{HIDE}/; return };
+          1;
+          EOF
+          export PERL5LIB="$RUNNER_TEMP/hide${PERL5LIB:+:$PERL5LIB}" PERL5OPT=-MHideModules
+          # require, not -M, which would load it before PERL5OPT hides anything
+          perl -e 'require JSON::MaybeXS; die "got ", JSON::MaybeXS::JSON(), "\n" unless JSON::MaybeXS::JSON() eq $ENV{WANT}'
+          prove -l t/
+
+  minimal:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Perl
+        uses: shogo82148/actions-setup-perl@v1.44.2
+        with:
+          perl-version: '5.40'
+
+      - name: Install dependencies
+        run: |
+          cpanm --notest --installdeps .
+          cpanm --notest Test::Most
+
+      # Hidden, in case the runner or another dependency has them
+      - name: Run tests without the recommended modules
+        env:
+          # Our own Log::Any adapter is not one of them
+          HIDE: '^(?!Log/Any/Adapter/Abstraction\.pm$)(?:Log/Any|Log/Dispatch|Email/Simple|Email/Sender)\b'
+        run: |
+          mkdir -p "$RUNNER_TEMP/hide"
+          cat > "$RUNNER_TEMP/hide/HideModules.pm" <<'EOF'
+          package HideModules;
+          unshift @INC, sub { die "Can't locate $_[1] in \@INC (hidden)\n" if $_[1] =~ /$ENV{HIDE}/; return };
+          1;
+          EOF
+          PERL5LIB="$RUNNER_TEMP/hide${PERL5LIB:+:$PERL5LIB}" PERL5OPT=-MHideModules prove -l t/

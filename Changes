@@ -1,6 +1,6 @@
 Revision history for Log-Abstraction
 
-0.42	Not Released
+0.42
 	[ Incompatibilities ]
 	- A CODE or object logger that dies no longer stops the program: the
 	  failure is reported like a syslog failure, and the other backends
@@ -8,6 +8,11 @@ Revision history for Log-Abstraction
 	  still croaks.
 	- A bad setlogsock() option in the syslog hash, which used to croak at
 	  the first message, is now reported as a syslog failure.
+	- A syslog failure is no longer carped when another backend takes the
+	  report of it.
+	- While a message is delivered, a program's __DIE__ handler is set
+	  aside: it is not called for errors that are trapped, nor for those
+	  inside a CODE or object logger.
 
 	[ Bug Fixes ]
 	- A clone is now checked like new(): bad overrides croak instead of
@@ -19,8 +24,9 @@ Revision history for Log-Abstraction
 	  now gets UTF-8.
 	- A report that syslog failed is not held back by sendmail's
 	  min_interval.
-	- A program's __DIE__ handler is no longer called for errors that are
-	  trapped while logging.
+	- A closed or broken fd, and the warnings about journald, email,
+	  Log::Any and Log::Dispatch failures, can no longer end a program
+	  whose __WARN__ handler dies.
 	- A syslog failure, including one from setlogsock() or openlog(), can
 	  no longer stop the program.  Instead of a carp, it is now logged
 	  once, at error level, to the other backends, saying why and how the
@@ -28,7 +34,11 @@ Revision history for Log-Abstraction
 	  other backend.
 
 	[ Enhancements ]
-	- Use JSON::MaybeXS instead of JSON::PP
+	- When syslog, or a CODE or object logger, recovers, a warning says how
+	  many messages were not delivered.
+	- JSON is encoded by JSON::MaybeXS, which uses Cpanel::JSON::XS or
+	  JSON::XS if installed, so format => 'json' is faster with either.
+	- New dependencies: JSON::MaybeXS, MIME::Base64 and MIME::QuotedPrint.
 
 0.41	2026-10-22T10:41:55-04:00
 	[ Bug Fixes ]

@@ -60,9 +60,10 @@ last one is destroyed.
 
 A failure to connect or send never reaches the program.  It is logged once,
 at C<error> level, to the logger's other backends, saying why and how the
-daemon was being contacted; it is not repeated until a message has been sent
-successfully.  If no other backend takes it, it is carped.  Messages are
-sent UTF-8 encoded.
+daemon was being contacted (of the hash's settings, only C<host>, C<path>,
+C<port> and C<type>); it is not repeated until a message has been sent
+successfully, when a C<warn> message says how many were lost.  If no other
+backend takes a report, it is carped.  Messages are sent UTF-8 encoded.
 
 For use by L<Log::Abstraction> only; see L<Log::Abstraction::Backend>.
 
@@ -125,14 +126,12 @@ sub emit {
 		1;
 	};
 
+	# Only the first failure is reported, until a message gets through
 	if($sent) {
-		delete $logger->{'_syslog_failed'};
+		$self->_succeeded($logger, '_syslog_failed', $event, 'syslog');
 	} else {
-		my $error = "$@";
-		# Report only the first failure, until a message gets through
-		if(!$logger->{'_syslog_failed'}++) {
-			$event->{'failed'}->($self, $self->_failure($error));
-		}
+		my $error = $@;
+		$self->_failed($logger, '_syslog_failed', $event, $self->_failure($error));
 	}
 	return;
 }
@@ -146,7 +145,7 @@ sub _failure {
 	my $sock = $self->{'sock'};
 	my $means = join(', ', map {
 		"$_=" . (ref($sock->{$_}) eq 'ARRAY' ? join('/', @{$sock->{$_}}) : ($sock->{$_} // ''))
-	} sort keys %{$sock});
+	} grep { exists($sock->{$_}) } qw(host path port type));
 	$means ||= "Sys::Syslog's default socket";
 
 	return "syslog failed: $error (could not reach the syslog daemon using $means, facility $self->{facility})";

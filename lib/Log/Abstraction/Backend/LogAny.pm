@@ -6,7 +6,6 @@ use warnings;
 
 use parent 'Log::Abstraction::Backend';
 
-use Carp ();
 use Readonly ();
 use Scalar::Util ();
 
@@ -93,7 +92,10 @@ sub emit {
 		}
 		1;
 	};
-	Carp::carp(ref($logger), ": Log::Any failed: $@") if(!$ok);
+	if(!$ok) {
+		my $error = $@;
+		$self->_carp(ref($logger), ': Log::Any failed: ', $error);
+	}
 }
 
 =head1 AUTHOR
