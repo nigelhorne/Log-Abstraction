@@ -155,6 +155,82 @@ subtest 'setlogsock and openlog failures are trapped too' => sub {
 	}
 };
 
+subtest 'a dying CODE or object logger does not reach the program' => sub {
+	package Local::Dies { sub new { bless {}, shift } sub error { die "object broke\n" } }
+	for my $case ([ sub { die "code broke\n" }, 'code logger failed: code broke' ],
+		[ Local::Dies->new(), 'Local::Dies logger failed: object broke' ]) {
+		my ($logger, $report) = @{$case};
+		my ($file, @warnings) = ('');
+		open my $fh, '>', \$file;
+		local $SIG{__WARN__} = sub { push @warnings, @_ };
+		local $SIG{__DIE__} = sub { fail("__DIE__ handler called: @_") };
+		my $log = Log::Abstraction->new(logger => $logger, fd => { fd => $fh, format => '%message%' });
+		lives_ok(sub { $log->error('one'); $log->error('two') }, 'the program carries on');
+		is($file, "one\n$report\ntwo\n", 'other backends get both messages and one report');
+		is_deeply(\@warnings, [], 'no carp');
+	}
+};
+
+subtest 'syslog failure report: nowhere to go, redaction, clones' => sub {
+	my (@warnings, @array);
+	my $g = mock_scoped 'Sys::Syslog::openlog' => sub { 1 };
+	my $g2 = mock_scoped 'Sys::Syslog::syslog' => sub { die "secret down\n" };
+	my $g3 = mock_scoped 'Sys::Syslog::closelog' => sub { 1 };
+	my $g4 = mock_scoped 'Sys::Syslog::setlogsock' => sub { 1 };
+	local $SIG{__WARN__} = sub { push @warnings, @_ };
+
+	# The only other backend's level filters the report out
+	my $log = Log::Abstraction->new(logger => { syslog => {}, array => { array => \@array, level => 'alert' } },
+		level => 'info', script_name => 'test');
+	$log->info('x');
+	like($warnings[0], qr/syslog failed: secret down/, 'carped instead');
+
+	# A misconfigured backend is carped about, as is the failure itself
+	@warnings = ();
+	$log = Log::Abstraction->new(
+		logger => { syslog => {}, sendmail => { to => 'a\@example.com', host => 'bad host', level => 'error' } },
+		level => 'info', script_name => 'test');
+	lives_ok(sub { $log->info('x') }, 'does not die');
+	like("@warnings", qr/couldn't report that failure: .*Invalid SMTP host/s, 'says why');
+	like("@warnings", qr/syslog failed: secret down/, 'and what');
+
+	$log = Log::Abstraction->new(logger => { syslog => { type => [ 'udp', 'tcp' ] }, array => \@array },
+		redact => 'secret', script_name => 'test');
+	@array = ();
+	$log->warn('x');
+	like($array[-1]{'message'}, qr/^syslog failed: \[REDACTED\] down .*using type=udp\/tcp,/, 'redacted; list of types');
+
+	@array = ();
+	$log->new()->warn('y');
+	like($array[-1]{'message'}, qr/^syslog failed/, 'a clone reports its own');
+};
+
+subtest 'syslog gets UTF-8' => sub {
+	my @sent;
+	my $g = mock_scoped 'Sys::Syslog::openlog' => sub { 1 };
+	my $g2 = mock_scoped 'Sys::Syslog::syslog' => sub { push @sent, $_[-1] };
+	my $g3 = mock_scoped 'Sys::Syslog::closelog' => sub { 1 };
+	Log::Abstraction->new(logger => { syslog => {} }, script_name => 'test')->warn("caf\x{2713}");
+	is($sent[0], "caf\xe2\x9c\x93", 'encoded');
+};
+
+subtest 'clones are validated like new()' => sub {
+	my $log = Log::Abstraction->new(logger => []);
+	for my $case (
+		[ { max_messages => 'abc' }, qr/max_messages must be/ ],
+		[ { logger => { nothing => 1 } }, qr/has none of the keys/ ],
+		[ { logger => { sendmail => {} } }, qr/needs a 'to' address/ ],
+		[ { logger => { array => { array => [], level => 'bogus' } } }, qr/invalid array level/ ],
+		[ { level => 'bogus' }, qr/invalid syslog level/ ],
+		[ { logger => $log }, qr/needless indirection/ ],
+	) {
+		throws_ok(sub { $log->new(%{$case->[0]}) }, $case->[1], "refused: $case->[1]");
+	}
+	is($log->new(level => undef)->level(), $log->level(), 'an undef level keeps the parent\'s');
+	is($log->new(level => 'DEBUG')->level(), 7, 'level names are case-insensitive');
+	ok(defined($log->new(logger => { syslog => {} })->{'script_name'}), 'a clone adding syslog gets a script_name');
+};
+
 subtest 'Log::Abstraction::Backend itself' => sub {
 	throws_ok(sub { Log::Abstraction::Backend->new()->emit() }, qr/emit\(\) is not implemented/,
 		'emit must be overridden');

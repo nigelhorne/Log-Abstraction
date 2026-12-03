@@ -10,7 +10,7 @@ use Carp ();
 use Readonly ();
 use Scalar::Util ();
 
-our $VERSION = '0.40';
+our $VERSION = '0.42';
 
 # The Log::Any method for each internal level name
 Readonly::Hash my %METHOD => (
@@ -31,7 +31,7 @@ Log::Abstraction::Backend::LogAny - send messages on to Log::Any
 
 =head1 VERSION
 
-0.40
+0.42
 
 =head1 DESCRIPTION
 
@@ -79,6 +79,7 @@ sub emit {
 	local $Log::Abstraction::Backend::FORWARDING = 1;
 
 	my $ok = eval {
+		local $SIG{__DIE__};
 		# Proxies follow Log::Any::Adapter->set(), so one is enough
 		my $proxy = $self->{'proxy'} //= do {
 			require Log::Any;

@@ -4,7 +4,7 @@ Log::Abstraction - Logging Abstraction Layer
 
 ## Version
 
-0.40
+0.42
 
 ## Synopsis
 
@@ -36,7 +36,22 @@ Messages may be character strings containing any Unicode text.  The file,
 fd and scalar-path backends write character strings as UTF-8 (unless an
 `fd` handle already has a `:utf8` or `:encoding` layer, in which case the
 handle does the encoding), and `format => 'json'` output is UTF-8 too.
-journald fields are sent as UTF-8.  Byte strings are written unchanged.
+journald fields and syslog messages are sent as UTF-8.  An email subject,
+body or recipient's name with non-ASCII characters is sent as UTF-8 with the
+MIME headers that say so.  Log::Any and Log::Dispatch are given character
+strings as they are.  Byte strings are written unchanged.
+
+### Failures
+
+Logging doesn't stop the program when a destination fails.  If syslog can't
+be reached, or a CODE or object logger dies, the failure is logged once, at
+`error` level whatever the logger's own level, to the other backends (each
+backend's own `level` still applies), and not again until a message gets
+through.  `sendmail`'s `min_interval` doesn't hold back that report, though
+no more than one report per interval gets past it.  It is carped only if no
+other backend takes it.  Journald, email, Log::Any and Log::Dispatch
+failures are carped, and failures to write a file are silent.  The
+configuration errors listed in ["new"](#new)'s messages still croak.
 
 ### Structured Fields
 
@@ -57,8 +72,9 @@ logged.  They are kept out of the message and go to each backend as follows:
 - ["messages"](#messages), `array` and an ARRAY `logger` -- a `fields` key in
 the entry, alongside `level` and `message`.
 - a CODE `logger` -- a `fields` key in the hashref it is called with.
-- `format => 'json'` -- a nested `fields` object.  Objects are
-stringified; other references are kept as JSON data.
+- `format => 'json'` -- a nested `fields` object.  Objects, at any
+depth, are stringified, as are NaN and infinite numbers; other references are
+kept as JSON data.
 - `journald` -- journal fields.  Each name is upper-cased, characters
 other than `A-Z`, `0-9` and `_` become `_`, leading underscores are
 removed and it is cut to 64 characters; a field left with no name is
@@ -683,7 +699,13 @@ Carp                                      Meaning / Action
 ----------------------------------------  -----------------------------------------
 "Failed to send email: <error>"           SMTP delivery failed.  The other backends
                                           still receive the message.
-"<class>: syslog failed: <error>"         Sys::Syslog::syslog() died.
+"<class>: syslog failed: <error> ..."     syslog could not be reached.  Logged to
+                                          the other backends (see Failures, under
+                                          DESCRIPTION); carped if none takes it.
+"<class>: <what> logger failed: <error>"  The CODE or object logger died.  As
+                                          above.
+"<class>: couldn't report that failure:   A backend given one of those reports
+  <error>"                                failed too.
 "<class>: journald send failed: <error>"  The journald socket could not be reached.
                                           Given once, then not again until a send
                                           succeeds.
@@ -1780,9 +1802,29 @@ Clone operation (called on an existing object):
 │ ΔLogState
 │ overrides? : Args
 ├─────────────────────────────────────────────────────────────
-│ result!.level    = syslog_values(overrides?.level ∨ level)
+│ overrides? passes the checks of New, else croak
+│ result!.level    = syslog_values(overrides?.level) if given, else level
 │ result!.messages = messages   {new sequence; entries shared}
 │ result!.logger   = overrides?.logger ∨ logger
+└─────────────────────────────────────────────────────────────
+```
+
+### Failure Reports
+
+```
+┌─ Failure ───────────────────────────────────────────────────
+│ ΔLogState
+│ b? : BACKEND                     syslog, or a CODE or object logger
+│ why? : STRING
+│ failed : ℙ BACKEND               reported and not yet recovered
+├─────────────────────────────────────────────────────────────
+│ b? ∉ failed ⟹
+│     messages' = messages ⌢ ⟨entry('error', why?, ∅)⟩ ∧
+│     (∀ o : backends ∖ {b?} • wants(o, 'error') ⟹ emit(o, why?)) ∧
+│     (¬∃ o : backends ∖ {b?} • emit(o, why?) succeeds) ⟹ carp(why?)
+│ b? ∈ failed ⟹ messages' = messages
+│ failed' = failed ∪ {b?}          until b? next succeeds
+│ execution_continues = true
 └─────────────────────────────────────────────────────────────
 ```
 
@@ -1969,8 +2011,9 @@ messages is not touched.
 │ fields? : FIELDS
 ├─────────────────────────────────────────────────────────────
 │ msg? ≠ ∅ ∧ join(msg?) ≠ ''
-│ syslog_values('error') ≤ level
-│ messages' = messages ⌢ ⟨entry('error', join(msg?), fields?)⟩
+│ syslog_values('error') ≤ level ⟹
+│     messages' = messages ⌢ ⟨entry('error', join(msg?), fields?)⟩
+│ syslog_values('error') > level ⟹ messages' = messages
 │ (croak_on_error ∨ no_backend) ⟹ execution_continues = false
 └─────────────────────────────────────────────────────────────
 

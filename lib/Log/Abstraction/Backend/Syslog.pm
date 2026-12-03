@@ -10,7 +10,7 @@ use Carp ();
 use Readonly ();
 use Sys::Syslog 0.28 ();
 
-our $VERSION = '0.40';
+our $VERSION = '0.42';
 
 # Default syslog connection parameters
 Readonly::Scalar my $DEFAULT_FACILITY => 'local0';
@@ -43,7 +43,7 @@ Log::Abstraction::Backend::Syslog - send messages to syslog
 
 =head1 VERSION
 
-0.40
+0.42
 
 =head1 DESCRIPTION
 
@@ -61,7 +61,8 @@ last one is destroyed.
 A failure to connect or send never reaches the program.  It is logged once,
 at C<error> level, to the logger's other backends, saying why and how the
 daemon was being contacted; it is not repeated until a message has been sent
-successfully.  If no other backend takes it, it is carped.
+successfully.  If no other backend takes it, it is carped.  Messages are
+sent UTF-8 encoded.
 
 For use by L<Log::Abstraction> only; see L<Log::Abstraction::Backend>.
 
@@ -117,7 +118,10 @@ sub emit {
 		# The message is passed through '%s' so that a '%m' (or any other
 		# '%' sequence) in it is logged literally
 		my $priority = $PRIORITY{$event->{'level'}};
-		Sys::Syslog::syslog("$priority|$self->{facility}", '%s', $self->text($event, $event->{'text'}));
+		# Sys::Syslog writes bytes, and dies on a wide character
+		my $text = $self->text($event, $event->{'text'});
+		utf8::encode($text) if(utf8::is_utf8($text));
+		Sys::Syslog::syslog("$priority|$self->{facility}", '%s', $text);
 		1;
 	};
 
@@ -127,20 +131,17 @@ sub emit {
 		my $error = "$@";
 		# Report only the first failure, until a message gets through
 		if(!$logger->{'_syslog_failed'}++) {
-			$event->{'syslog_failed'}->($self->_failure($error));
+			$event->{'failed'}->($self, $self->_failure($error));
 		}
 	}
 	return;
 }
 
-# Describe a failure in one line: why, and how we tried to reach the daemon.
-# Any location or stack trace (e.g. from Carp::Always) is dropped
+# Describe a failure in one line: why, and how we tried to reach the daemon
 sub _failure {
 	my ($self, $error) = @_;
 
-	$error =~ s/ at \S[^\n]*? line \d+.*//s;
-	$error =~ s/\s*\n\s*/ /g;
-	$error =~ s/\s+\z//;
+	$error = $self->_reason($error);
 
 	my $sock = $self->{'sock'};
 	my $means = join(', ', map {

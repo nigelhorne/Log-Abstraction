@@ -6,7 +6,7 @@ use warnings;
 
 use Carp ();
 
-our $VERSION = '0.40';
+our $VERSION = '0.42';
 
 # Carp and croak from a backend report the code that called Log::Abstraction,
 # not Log::Abstraction itself.  The subclasses trust this package through
@@ -26,7 +26,7 @@ Log::Abstraction::Backend - base class of the Log::Abstraction backends
 
 =head1 VERSION
 
-0.40
+0.42
 
 =head1 DESCRIPTION
 
@@ -159,6 +159,9 @@ reference built by C<Log::Abstraction> for each message:
                the logger's format
   write        write a line to a path (which it checks) or a handle:
                $event->{write}->($target, $line)
+  failed       say that the message couldn't be delivered, to be told to
+               the other backends: $event->{failed}->($backend, $why)
+  urgent       true for such a report, which min_interval doesn't delay
   send_email, hold_email   send or keep for later an email:
                $event->{send_email}->(\%sendmail, $body)
 
@@ -187,6 +190,40 @@ sub emit {
 	my $self = shift;
 
 	Carp::croak(ref($self), ': emit() is not implemented');
+}
+
+# Why something failed, in one line: any location or stack trace (e.g. from
+# Carp::Always) is dropped
+sub _reason {
+	my (undef, $error) = @_;
+
+	$error = "$error";
+	$error =~ s/ at \S[^\n]*? line \d+.*//s;
+	$error =~ s/\s*\n\s*/ /g;
+	$error =~ s/\s+\z//;
+	return $error;
+}
+
+# Run the program's own logger (a CODE reference or an object).  If it dies,
+# that is reported once, until a call succeeds, and the other backends still
+# get the message
+sub _call_logger {
+	my ($self, $logger, $event, $what, $call) = @_;
+
+	my $ok = eval {
+		local $SIG{__DIE__};
+		$call->();
+		1;
+	};
+	if($ok) {
+		delete $logger->{'_logger_failed'};
+	} else {
+		my $error = $@;
+		if(!$logger->{'_logger_failed'}++) {
+			$event->{'failed'}->($self, "$what logger failed: " . $self->_reason($error));
+		}
+	}
+	return;
 }
 
 =head1 AUTHOR

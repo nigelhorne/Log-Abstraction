@@ -29,6 +29,8 @@ WriteMakefile(
 		'IPC::System::Simple' => 0,
 		'JSON::MaybeXS' => 0,
 		'Log::Log4perl' => 0,
+		'MIME::Base64' => 0,	# non-ASCII email
+		'MIME::QuotedPrint' => 0,
 		'Params::Get' => 0.15,
 		'parent' => 0,	# the Log::Abstraction::Backend::* classes
 		'POSIX' => 0,
@@ -45,10 +47,12 @@ WriteMakefile(
 	TEST_REQUIRES => {
 		'Config' => 0,
 		'Data::Dumper' => 0,
+		'Encode' => 0,
 		'File::Path' => 0,
 		'File::Spec' => 0,
 		'File::Temp' => 0,
 		'IPC::Open3' => 0,
+		'JSON::PP' => 0,
 		'POSIX' => 0,
 		'Test::DescribeMe' => 0,
 		'Test::Memory::Cycle' => 0,
