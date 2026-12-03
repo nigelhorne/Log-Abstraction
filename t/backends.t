@@ -108,6 +108,53 @@ subtest 'backend carps point at the caller' => sub {
 	like($warnings[0], qr/at \Q${\ __FILE__}\E line $line\b/, 'from the logging call');
 };
 
+subtest 'a syslog failure goes to the other backends' => sub {
+	my (@array, @warnings, $up);
+	my $dead = sub { die "no connection to syslog available\n\t- udp connect: nobody listening at Syslog.pm line 659.\n\tfoo() called at x line 1\n" };
+	my $g = mock_scoped 'Sys::Syslog::openlog' => sub { 1 };
+	my $g2 = mock_scoped 'Sys::Syslog::syslog' => sub { $dead->() unless($up) };
+	my $g3 = mock_scoped 'Sys::Syslog::closelog' => sub { 1 };
+	my $g4 = mock_scoped 'Sys::Syslog::setlogsock' => sub { 1 };
+	# As hostile as a program can be
+	local $SIG{__WARN__} = sub { push @warnings, @_; die @_ };
+	local $SIG{__DIE__} = sub { fail("__DIE__ handler called: @_") };
+
+	my $log = Log::Abstraction->new(
+		logger => { array => \@array, syslog => { type => 'udp', host => 'loghost' } },
+		script_name => 'test',
+	);
+	lives_ok(sub { $log->warn('first') }, 'the program carries on');
+	$log->warn('second');
+
+	my $report = 'syslog failed: no connection to syslog available - udp connect: nobody listening'
+		. ' (could not reach the syslog daemon using host=loghost, type=udp, facility local0)';
+	is_deeply(\@array, [
+		{ level => 'warn', message => 'first' },
+		{ level => 'error', message => $report },
+		{ level => 'warn', message => 'second' },
+	], 'reported once, to the other backend');
+	is_deeply(\@warnings, [], 'no carp');
+
+	$up = 1;
+	$log->warn('works');
+	$up = 0;
+	@array = ();
+	$log->warn('again');
+	is($array[-1]{'message'}, $report, 'reported again after a success');
+};
+
+subtest 'setlogsock and openlog failures are trapped too' => sub {
+	for my $function (qw(setlogsock openlog)) {
+		my @array;
+		my $g = mock_scoped 'Sys::Syslog::setlogsock' => sub { 1 };
+		my $g2 = mock_scoped 'Sys::Syslog::openlog' => sub { 1 };
+		my $g3 = mock_scoped "Sys::Syslog::$function" => sub { die "$function broke\n" };
+		my $log = Log::Abstraction->new(logger => { array => \@array, syslog => { type => 'udp' } }, script_name => 'test');
+		lives_ok(sub { $log->error('x') }, "$function died quietly");
+		like($array[-1]{'message'}, qr/^syslog failed: $function broke /, 'and was reported');
+	}
+};
+
 subtest 'Log::Abstraction::Backend itself' => sub {
 	throws_ok(sub { Log::Abstraction::Backend->new()->emit() }, qr/emit\(\) is not implemented/,
 		'emit must be overridden');

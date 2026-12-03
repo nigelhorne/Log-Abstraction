@@ -1,6 +1,13 @@
 Revision history for Log-Abstraction
 
 0.42
+	[ Bug Fixes ]
+	- A syslog failure, including one from setlogsock() or openlog(), can
+	  no longer stop the program.  Instead of a carp, it is now logged
+	  once, at error level, to the other backends, saying why and how the
+	  syslog daemon was being contacted; it is carped only if there is no
+	  other backend.
+
 	[ Enhancements ]
 	- Use JSON::MaybeXS instead of JSON::PP
 

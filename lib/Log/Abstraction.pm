@@ -914,7 +914,11 @@ logging failure must never crash the application.
   ----------------------------------------  -----------------------------------------
   "Failed to send email: <error>"           SMTP delivery failed.  The other backends
                                             still receive the message.
-  "<class>: syslog failed: <error>"         Sys::Syslog::syslog() died.
+  "<class>: syslog failed: <error> ..."     syslog could not be reached.  Logged
+                                            at error level to the other backends,
+                                            and carped only if none takes it.
+                                            Given once, then not again until a
+                                            message is sent.
   "<class>: journald send failed: <error>"  The journald socket could not be reached.
                                             Given once, then not again until a send
                                             succeeds.
@@ -1060,6 +1064,8 @@ sub new {
 		delete @{$clone}{qw(_email_digest _email_digest_dropped)};
 		# and opens its own files, so that closing them doesn't affect the parent
 		delete @{$clone}{qw(_handles _sighup)};
+		# and reports its own syslog failures
+		delete $clone->{_syslog_failed};
 		# The clone shares the parent's open syslog connection
 		Log::Abstraction::Backend::Syslog->retain_connection() if($clone->{_syslog_opened});
 		# and has its own backends, as the overrides may change them
@@ -2353,6 +2359,9 @@ sub _format_message :Private {
 #     FOR each backend (see _build_backends for which and in what order):
 #       IF backend->wants(event) (its own level, if any, lets it through):
 #         backend->emit(self, event)
+#     IF the syslog backend reported a failure:
+#       record it, and emit it at error level to the other backends (in eval)
+#       IF none took it: carp it (in eval)
 #     (each Log::Abstraction::Backend::* class documents what it does)
 #   END FUNCTION
 # ---------------------------------------------------------------------------
@@ -2411,16 +2420,20 @@ sub _log :Private {
 	my $fields_text = $fields ? _fields_text($fields) : undef;
 	my $text = $fields ? join(' ', grep { length } $str, $fields_text) : $str;
 
-	# The entry recorded by the history and the array backends
-	my @entry = (level => $level, message => $str, ($fields ? (fields => $fields) : ()));
-
 	# Record in the internal message history regardless of backend,
-	# discarding the oldest entries beyond max_messages
-	my $history = $self->{messages};
-	push @{$history}, { @entry };
-	if(defined(my $max = $self->{'max_messages'})) {
-		splice(@{$history}, 0, scalar(@{$history}) - $max) if(scalar(@{$history}) > $max);
-	}
+	# discarding the oldest entries beyond max_messages.  Returns the entry
+	# recorded by the history and the array backends
+	my $record = sub {
+		my ($entry_level, $message, $entry_fields) = @_;
+		my @entry = (level => $entry_level, message => $message, ($entry_fields ? (fields => $entry_fields) : ()));
+		my $history = $self->{messages};
+		push @{$history}, { @entry };
+		if(defined(my $max = $self->{'max_messages'})) {
+			splice(@{$history}, 0, scalar(@{$history}) - $max) if(scalar(@{$history}) > $max);
+		}
+		return \@entry;
+	};
+	my $entry = $record->($level, $str, $fields);
 
 	# Compute class once; suppress the package name for base-class instances
 	my $class = Scalar::Util::blessed($self) || $self;
@@ -2449,12 +2462,15 @@ sub _log :Private {
 	# Format the message for a backend: $format is its own format, or undef
 	# for the logger's.  Each format is only rendered once per message
 	my $use_class = ($class ne '') ? 1 : 0;
-	my %rendered;
-	my $render = sub {
-		my ($format) = @_;
-		return $rendered{$format // ''} //= $self->_format_message(
-			$level, $str, $use_class, $caller_file, $caller_line, $fields, $timestamp, $format,
-		);
+	my $renderer = sub {
+		my ($line_level, $message, $line_fields) = @_;
+		my %rendered;
+		return sub {
+			my ($format) = @_;
+			return $rendered{$format // ''} //= $self->_format_message(
+				$line_level, $message, $use_class, $caller_file, $caller_line, $line_fields, $timestamp, $format,
+			);
+		};
 	};
 
 	# What a backend needs to know about the message, and closures for
@@ -2467,12 +2483,12 @@ sub _log :Private {
 		fields      => $fields,
 		fields_text => $fields_text,
 		text        => $text,
-		entry       => \@entry,
+		entry       => $entry,
 		class       => Scalar::Util::blessed($self) || __PACKAGE__,
 		file        => $caller_file,
 		line        => $caller_line,
 		ctx         => $self->{ctx},
-		render      => $render,
+		render      => $renderer->($level, $str, $fields),
 		write       => sub {
 			my ($target, $line) = @_;
 			$target = $self->_validate_file_path($target) if(!ref($target));
@@ -2482,12 +2498,40 @@ sub _log :Private {
 		hold_email   => sub { $self->_hold_email(@_) },
 		field_string => sub { _field_string(@_) },
 	);
+	my $syslog_failure;
+	$event{'syslog_failed'} = sub { $syslog_failure = shift };
 
 	# Pass the message to every backend whose own level it passes.  A bare
 	# object (not made by new()) builds them now
 	my $backends = $self->{_backends} //= $self->_build_backends();
 	for my $backend (@{$backends}) {
 		$backend->emit($self, \%event) if($backend->wants(\%event));
+	}
+
+	return unless(defined($syslog_failure));
+
+	# Tell the other backends that syslog failed.  Nothing here may stop
+	# the program, whatever its __DIE__ and __WARN__ handlers do
+	$syslog_failure = _redact($self->{'redact'}, $syslog_failure) if($self->{'redact'});
+	my %report = (
+		%event,
+		level       => 'error',
+		priority    => $syslog_values{'error'},
+		message     => $syslog_failure,
+		parts       => [ $syslog_failure ],
+		fields      => undef,
+		fields_text => undef,
+		text        => $syslog_failure,
+		entry       => $record->('error', $syslog_failure),
+		render      => $renderer->('error', $syslog_failure),
+	);
+	my $reported;
+	for my $backend (@{$backends}) {
+		next if($backend->isa('Log::Abstraction::Backend::Syslog') || !$backend->wants(\%report));
+		$reported = 1 if(eval { local $SIG{__DIE__}; $backend->emit($self, \%report); 1 });
+	}
+	if(!$reported) {
+		eval { local $SIG{__DIE__}; Carp::carp(ref($self), ": $syslog_failure") };
 	}
 }
 
