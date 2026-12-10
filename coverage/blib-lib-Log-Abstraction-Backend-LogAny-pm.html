@@ -20,39 +20,38 @@ https://pjcj.net
 <h1>File Coverage</h1>
 <table>
 <tr><td class="h" align="right">File:</td><td align="left">blib/lib/Log/Abstraction/Backend/LogAny.pm</td></tr>
-<tr><td class="h" align="right">Coverage:</td><td align="left" class="c0">42.9%</td></tr>
+<tr><td class="h" align="right">Coverage:</td><td align="left" class="c0">36.4%</td></tr>
 </table>
 <div><br/></div>
 <table>
 <tr><th>line</th><th>stmt</th><th>bran</th><th>cond</th><th>sub</th><th>time</th><th>code</th></tr>
 <tr><td class="h">1</td><td></td><td></td><td></td><td></td><td></td><td class="s">package Log::Abstraction::Backend::LogAny;</td></tr>
 <tr><td class="h">2</td><td colspan="6"></td></tr><tr><td class="h">3</td><td></td><td></td><td></td><td></td><td></td><td class="s"># The log_any backend: send messages on to Log::Any</td></tr>
-<tr><td class="h">4</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L4">37</a></div></td><td><div>160</div><div>30</div><div>301</div></td><td class="s">use strict;</td></tr>
-<tr><td class="h">5</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L5">37</a></div></td><td><div>37</div><div>29</div><div>593</div></td><td class="s">use warnings;</td></tr>
-<tr><td class="h">6</td><td colspan="6"></td></tr><tr><td class="h">7</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L7">37</a></div></td><td><div>77</div><div>44</div><div>63</div></td><td class="s">use parent &#39;Log::Abstraction::Backend&#39;;</td></tr>
-<tr><td class="h">8</td><td colspan="6"></td></tr><tr><td class="h">9</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L9">37</a></div></td><td><div>773</div><div>56</div><div>204</div></td><td class="s">use Carp ();</td></tr>
-<tr><td class="h">10</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L10">37</a></div></td><td><div>44</div><div>23</div><div>167</div></td><td class="s">use Readonly ();</td></tr>
-<tr><td class="h">11</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L11">37</a></div></td><td><div>39</div><div>21</div><div>4422</div></td><td class="s">use Scalar::Util ();</td></tr>
-<tr><td class="h">12</td><td colspan="6"></td></tr><tr><td class="h">13</td><td></td><td></td><td></td><td></td><td></td><td class="s">our $VERSION = &#39;0.40&#39;;</td></tr>
-<tr><td class="h">14</td><td colspan="6"></td></tr><tr><td class="h">15</td><td></td><td></td><td></td><td></td><td></td><td class="s"># The Log::Any method for each internal level name</td></tr>
-<tr><td class="h">16</td><td></td><td></td><td></td><td></td><td></td><td class="s">Readonly::Hash my %METHOD =&gt; (</td></tr>
-<tr><td class="h">17</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trace&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;trace&#39;,</td></tr>
-<tr><td class="h">18</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;debug&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;debug&#39;,</td></tr>
-<tr><td class="h">19</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;info&#39;,</td></tr>
-<tr><td class="h">20</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;notice&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;notice&#39;,</td></tr>
-<tr><td class="h">21</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;warn&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;warning&#39;,</td></tr>
-<tr><td class="h">22</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;error&#39;,</td></tr>
-<tr><td class="h">23</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;critical&nbsp;&nbsp;=&gt; &#39;critical&#39;,</td></tr>
-<tr><td class="h">24</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;alert&#39;,</td></tr>
-<tr><td class="h">25</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;emergency =&gt; &#39;emergency&#39;,</td></tr>
-<tr><td class="h">26</td><td></td><td></td><td></td><td></td><td></td><td class="s">);</td></tr>
-<tr><td class="h">27</td><td colspan="6"></td></tr><tr><td class="h">28 - 59</td><td colspan="5"></td><td class="s"><pre>=head1 NAME
+<tr><td class="h">4</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L4">37</a></div></td><td><div>121</div><div>14</div><div>160</div></td><td class="s">use strict;</td></tr>
+<tr><td class="h">5</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L5">37</a></div></td><td><div>29</div><div>22</div><div>457</div></td><td class="s">use warnings;</td></tr>
+<tr><td class="h">6</td><td colspan="6"></td></tr><tr><td class="h">7</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L7">37</a></div></td><td><div>26</div><div>24</div><div>47</div></td><td class="s">use parent &#39;Log::Abstraction::Backend&#39;;</td></tr>
+<tr><td class="h">8</td><td colspan="6"></td></tr><tr><td class="h">9</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L9">37</a></div></td><td><div>556</div><div>64</div><div>150</div></td><td class="s">use Readonly ();</td></tr>
+<tr><td class="h">10</td><td><div class="c3">37</div><div class="c3">37</div><div class="c3">37</div></td><td></td><td></td><td><div class="c3"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L10">37</a></div></td><td><div>32</div><div>21</div><div>3591</div></td><td class="s">use Scalar::Util ();</td></tr>
+<tr><td class="h">11</td><td colspan="6"></td></tr><tr><td class="h">12</td><td></td><td></td><td></td><td></td><td></td><td class="s">our $VERSION = &#39;0.42&#39;;</td></tr>
+<tr><td class="h">13</td><td colspan="6"></td></tr><tr><td class="h">14</td><td></td><td></td><td></td><td></td><td></td><td class="s"># The Log::Any method for each internal level name</td></tr>
+<tr><td class="h">15</td><td></td><td></td><td></td><td></td><td></td><td class="s">Readonly::Hash my %METHOD =&gt; (</td></tr>
+<tr><td class="h">16</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trace&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;trace&#39;,</td></tr>
+<tr><td class="h">17</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;debug&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;debug&#39;,</td></tr>
+<tr><td class="h">18</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;info&#39;,</td></tr>
+<tr><td class="h">19</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;notice&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;notice&#39;,</td></tr>
+<tr><td class="h">20</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;warn&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;warning&#39;,</td></tr>
+<tr><td class="h">21</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;error&#39;,</td></tr>
+<tr><td class="h">22</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;critical&nbsp;&nbsp;=&gt; &#39;critical&#39;,</td></tr>
+<tr><td class="h">23</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt; &#39;alert&#39;,</td></tr>
+<tr><td class="h">24</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;emergency =&gt; &#39;emergency&#39;,</td></tr>
+<tr><td class="h">25</td><td></td><td></td><td></td><td></td><td></td><td class="s">);</td></tr>
+<tr><td class="h">26</td><td colspan="6"></td></tr><tr><td class="h">27 - 58</td><td colspan="5"></td><td class="s"><pre>=head1 NAME
 
 Log::Abstraction::Backend::LogAny - send messages on to Log::Any
 
 =head1 VERSION
 
-0.40
+0.42
 
 =head1 DESCRIPTION
 
@@ -78,22 +77,23 @@ For use by L&lt;Log::Abstraction&gt; only; see L&lt;Log::Abstraction::Backend&gt
 &nbsp;&nbsp;);
 
 =cut</pre></td></tr>
-<tr><td class="h">60</td><td colspan="6"></td></tr><tr><td class="h">61</td><td></td><td></td><td></td><td></td><td></td><td class="s">sub new {</td></tr>
-<tr><td class="h">62</td><td><div class="c0">0</div></td><td></td><td></td><td><div class="c0"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L62">0</a></div></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my ($class, %args) = @_;</td></tr>
-<tr><td class="h">63</td><td colspan="6"></td></tr><tr><td class="h">64</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my $self = $class-&gt;SUPER::new(%args);</td></tr>
-<tr><td class="h">65</td><td><div class="c0">0</div></td><td><div class="c0" title="-/-"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--branch.html#L65">0</a></div></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$self-&gt;{&#39;proxy&#39;} = $args{&#39;log_any&#39;} if(Scalar::Util::blessed($args{&#39;log_any&#39;}));</td></tr>
-<tr><td class="h">66</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return $self;</td></tr>
-<tr><td class="h">67</td><td></td><td></td><td></td><td></td><td></td><td class="s">}</td></tr>
-<tr><td class="h">68</td><td colspan="6"></td></tr><tr><td class="h">69 - 73</td><td colspan="5"></td><td class="s"><pre>=head2 emit
+<tr><td class="h">59</td><td colspan="6"></td></tr><tr><td class="h">60</td><td></td><td></td><td></td><td></td><td></td><td class="s">sub new {</td></tr>
+<tr><td class="h">61</td><td><div class="c0">0</div></td><td></td><td></td><td><div class="c0"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L61">0</a></div></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my ($class, %args) = @_;</td></tr>
+<tr><td class="h">62</td><td colspan="6"></td></tr><tr><td class="h">63</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my $self = $class-&gt;SUPER::new(%args);</td></tr>
+<tr><td class="h">64</td><td><div class="c0">0</div></td><td><div class="c0" title="-/-"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--branch.html#L64">0</a></div></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$self-&gt;{&#39;proxy&#39;} = $args{&#39;log_any&#39;} if(Scalar::Util::blessed($args{&#39;log_any&#39;}));</td></tr>
+<tr><td class="h">65</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return $self;</td></tr>
+<tr><td class="h">66</td><td></td><td></td><td></td><td></td><td></td><td class="s">}</td></tr>
+<tr><td class="h">67</td><td colspan="6"></td></tr><tr><td class="h">68 - 72</td><td colspan="5"></td><td class="s"><pre>=head2 emit
 
 &nbsp;&nbsp;$backend-&gt;emit($logger, $event);
 
 =cut</pre></td></tr>
-<tr><td class="h">74</td><td colspan="6"></td></tr><tr><td class="h">75</td><td></td><td></td><td></td><td></td><td></td><td class="s">sub emit {</td></tr>
-<tr><td class="h">76</td><td><div class="c0">0</div></td><td></td><td></td><td><div class="c0"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L76">0</a></div></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my ($self, $logger, $event) = @_;</td></tr>
-<tr><td class="h">77</td><td colspan="6"></td></tr><tr><td class="h">78</td><td><div class="c0">0</div></td><td><div class="c0" title="-/-"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--branch.html#L78">0</a></div></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return if($Log::Abstraction::Backend::FORWARDING);</td></tr>
-<tr><td class="h">79</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;local $Log::Abstraction::Backend::FORWARDING = 1;</td></tr>
-<tr><td class="h">80</td><td colspan="6"></td></tr><tr><td class="h">81</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my $ok = eval {</td></tr>
+<tr><td class="h">73</td><td colspan="6"></td></tr><tr><td class="h">74</td><td></td><td></td><td></td><td></td><td></td><td class="s">sub emit {</td></tr>
+<tr><td class="h">75</td><td><div class="c0">0</div></td><td></td><td></td><td><div class="c0"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--subroutine.html#L75">0</a></div></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my ($self, $logger, $event) = @_;</td></tr>
+<tr><td class="h">76</td><td colspan="6"></td></tr><tr><td class="h">77</td><td><div class="c0">0</div></td><td><div class="c0" title="-/-"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--branch.html#L77">0</a></div></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return if($Log::Abstraction::Backend::FORWARDING);</td></tr>
+<tr><td class="h">78</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;local $Log::Abstraction::Backend::FORWARDING = 1;</td></tr>
+<tr><td class="h">79</td><td colspan="6"></td></tr><tr><td class="h">80</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my $ok = eval {</td></tr>
+<tr><td class="h">81</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;local $SIG{__DIE__};</td></tr>
 <tr><td class="h">82</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Proxies follow Log::Any::Adapter-&gt;set(), so one is enough</td></tr>
 <tr><td class="h">83</td><td><div class="c0">0</div></td><td></td><td><div class="c0"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--condition.html#L83">0</a></div></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my $proxy = $self-&gt;{&#39;proxy&#39;} //= do {</td></tr>
 <tr><td class="h">84</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require Log::Any;</td></tr>
@@ -107,9 +107,12 @@ For use by L&lt;Log::Abstraction&gt; only; see L&lt;Log::Abstraction::Backend&gt
 <tr><td class="h">92</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
 <tr><td class="h">93</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1;</td></tr>
 <tr><td class="h">94</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;};</td></tr>
-<tr><td class="h">95</td><td><div class="c0">0</div></td><td><div class="c0" title="-/-"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--branch.html#L95">0</a></div></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Carp::carp(ref($logger), &quot;: Log::Any failed: $@&quot;) if(!$ok);</td></tr>
-<tr><td class="h">96</td><td></td><td></td><td></td><td></td><td></td><td class="s">}</td></tr>
-<tr><td class="h">97</td><td colspan="6"></td></tr><tr><td class="h">98 - 114</td><td colspan="5"></td><td class="s"><pre>=head1 AUTHOR
+<tr><td class="h">95</td><td><div class="c0">0</div></td><td><div class="c0" title="-/-"><a href="blib-lib-Log-Abstraction-Backend-LogAny-pm--branch.html#L95">0</a></div></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(!$ok) {</td></tr>
+<tr><td class="h">96</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;my $error = $@;</td></tr>
+<tr><td class="h">97</td><td><div class="c0">0</div></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$self-&gt;_carp(ref($logger), &#39;: Log::Any failed: &#39;, $error);</td></tr>
+<tr><td class="h">98</td><td></td><td></td><td></td><td></td><td></td><td class="s">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</td></tr>
+<tr><td class="h">99</td><td></td><td></td><td></td><td></td><td></td><td class="s">}</td></tr>
+<tr><td class="h">100</td><td colspan="6"></td></tr><tr><td class="h">101 - 117</td><td colspan="5"></td><td class="s"><pre>=head1 AUTHOR
 
 Nigel Horne C&lt;njh@nigelhorne.com&gt;
 
@@ -126,7 +129,7 @@ If you use it,
 please let me know.
 
 =cut</pre></td></tr>
-<tr><td class="h">115</td><td colspan="6"></td></tr><tr><td class="h">116</td><td></td><td></td><td></td><td></td><td></td><td class="s">1;</td></tr>
+<tr><td class="h">118</td><td colspan="6"></td></tr><tr><td class="h">119</td><td></td><td></td><td></td><td></td><td></td><td class="s">1;</td></tr>
 </table>
 </body>
 </html>

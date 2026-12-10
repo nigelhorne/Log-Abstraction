@@ -295,8 +295,8 @@ a.intra-dot:hover { color: #7700bb; }
 <strong>Structural Coverage (Approximate)</strong><p>
 TER1 (Statement): 100.00%<br>
 TER2 (Branch): 100.00%<br>
-TER3 (LCSAJ): -<br>
-Approximate LCSAJ segments: 5<br>
+TER3 (LCSAJ): 100.0% (1/1)<br>
+Approximate LCSAJ segments: 11<br>
 </div>
 
     <div class="legend">
@@ -347,7 +347,7 @@ Approximate LCSAJ segments: 5<br>
 </span><span class="">    6: 
 </span><span class="">    7: use Carp ();
 </span><span class="">    8: 
-</span><span class="">    9: our $VERSION = &#39;0.40&#39;;
+</span><span class="">    9: our $VERSION = &#39;0.42&#39;;
 </span><span class="">   10: 
 </span><span class="">   11: # Carp and croak from a backend report the code that called Log::Abstraction,
 </span><span class="">   12: # not Log::Abstraction itself.  The subclasses trust this package through
@@ -367,7 +367,7 @@ Approximate LCSAJ segments: 5<br>
 </span><span class="">   26: 
 </span><span class="">   27: =head1 VERSION
 </span><span class="">   28: 
-</span><span class="">   29: 0.40
+</span><span class="">   29: 0.42
 </span><span class="">   30: 
 </span><span class="">   31: =head1 DESCRIPTION
 </span><span class="">   32: 
@@ -500,55 +500,147 @@ Approximate LCSAJ segments: 5<br>
 </span><span class="">  159:                the logger&#39;s format
 </span><span class="">  160:   write        write a line to a path (which it checks) or a handle:
 </span><span class="">  161:                $event-&gt;{write}-&gt;($target, $line)
-</span><span class="">  162:   send_email, hold_email   send or keep for later an email:
-</span><span class="">  163:                $event-&gt;{send_email}-&gt;(\%sendmail, $body)
-</span><span class="">  164: 
-</span><span class="">  165: The closures are how a backend uses Log::Abstraction&#39;s private methods.
-</span><span class="">  166: Subclasses must override this.
-</span><span class="">  167: 
-</span><span class="">  168: =head3 API SPECIFICATION
-</span><span class="">  169: 
-</span><span class="">  170: =head4 Input
+</span><span class="">  162:   failed       say something about delivery, to be told to the other
+</span><span class="">  163:                backends: $event-&gt;{failed}-&gt;($backend, $what, $level),
+</span><span class="">  164:                $level being &#39;error&#39; if not given
+</span><span class="">  165:   urgent       true for such a report, which min_interval doesn&#39;t delay
+</span><span class="">  166:   send_email, hold_email   send or keep for later an email:
+</span><span class="">  167:                $event-&gt;{send_email}-&gt;(\%sendmail, $body)
+</span><span class="">  168: 
+</span><span class="">  169: The closures are how a backend uses Log::Abstraction&#39;s private methods.
+</span><span class="">  170: Subclasses must override this.
 </span><span class="">  171: 
-</span><span class="">  172:   {
-</span><span class="">  173:       logger =&gt; { type =&gt; &#39;object&#39;, isa =&gt; &#39;Log::Abstraction&#39; },
-</span><span class="">  174:       event  =&gt; { type =&gt; &#39;hashref&#39; },    # the keys above
-</span><span class="">  175:   }
-</span><span class="">  176: 
-</span><span class="">  177: =head4 Output
-</span><span class="">  178: 
-</span><span class="">  179:   None.  The base class&#39;s emit() croaks &quot;&lt;class&gt;: emit() is not
-</span><span class="">  180:   implemented&quot;; a subclass&#39;s sends the message.  A failed delivery is
-</span><span class="">  181:   carped, not fatal; a configuration error (e.g. an invalid sendmail
-</span><span class="">  182:   host) still croaks.
-</span><span class="">  183: 
-</span><span class="">  184: =cut
-</span><span class="">  185: 
-</span><span class="">  186: sub emit {
-</span><span class="">  187: 	my $self = shift;
+</span><span class="">  172: =head3 API SPECIFICATION
+</span><span class="">  173: 
+</span><span class="">  174: =head4 Input
+</span><span class="">  175: 
+</span><span class="">  176:   {
+</span><span class="">  177:       logger =&gt; { type =&gt; &#39;object&#39;, isa =&gt; &#39;Log::Abstraction&#39; },
+</span><span class="">  178:       event  =&gt; { type =&gt; &#39;hashref&#39; },    # the keys above
+</span><span class="">  179:   }
+</span><span class="">  180: 
+</span><span class="">  181: =head4 Output
+</span><span class="">  182: 
+</span><span class="">  183:   None.  The base class&#39;s emit() croaks &quot;&lt;class&gt;: emit() is not
+</span><span class="">  184:   implemented&quot;; a subclass&#39;s sends the message.  A failed delivery is not
+</span><span class="">  185:   fatal: it is reported to the other backends (syslog, CODE and object
+</span><span class="">  186:   loggers), carped, or, for files and handles, ignored.  A configuration
+</span><span class="">  187:   error (e.g. an invalid sendmail host) still croaks.
 </span><span class="">  188: 
-</span><span class="">  189: 	Carp::croak(ref($self), &#39;: emit() is not implemented&#39;);
-</span><span class="">  190: }
-</span><span class="">  191: 
-</span><span class="">  192: =head1 AUTHOR
+</span><span class="">  189: =cut
+</span><span class="">  190: 
+</span><span class="">  191: sub emit {
+</span><span class="">  192: 	my $self = shift;
 </span><span class="">  193: 
-</span><span class="">  194: Nigel Horne C&lt;njh@nigelhorne.com&gt;
-</span><span class="">  195: 
-</span><span class="">  196: =head1 SEE ALSO
-</span><span class="">  197: 
-</span><span class="">  198: L&lt;Log::Abstraction&gt;
-</span><span class="">  199: 
-</span><span class="">  200: =head1 COPYRIGHT AND LICENSE
+</span><span class="">  194: 	Carp::croak(ref($self), &#39;: emit() is not implemented&#39;);
+</span><span class="">  195: }
+</span><span class="">  196: 
+</span><span class="">  197: # Why something failed, in one line: any location or stack trace (e.g. from
+</span><span class="">  198: # Carp::Always) is dropped
+</span><span class="">  199: sub _reason {
+</span><span class="">  200: 	my (undef, $error) = @_;
 </span><span class="">  201: 
-</span><span class="">  202: Copyright (C) 2025-2026 Nigel Horne
-</span><span class="">  203: 
-</span><span class="">  204: Usage is subject to the GPL2 licence terms.
-</span><span class="">  205: If you use it,
-</span><span class="">  206: please let me know.
-</span><span class="">  207: 
-</span><span class="">  208: =cut
-</span><span class="">  209: 
-</span><span class="">  210: 1;
+</span><span class="">  202: 	# An exception object&#39;s stringification can itself die
+</span><span class="">  203: 	my $text = eval { local $SIG{__DIE__}; &quot;$error&quot; };
+</span><span class="">  204: 	$text //= &#39;an unprintable &#39; . (ref($error) || &#39;error&#39;);
+</span><span class="">  205: 
+</span><span class="">  206: 	$text =~ s/ at \S[^\n]*? line \d+.*//s;
+</span><span class="">  207: 	$text =~ s/\s*\n\s*/ /g;
+</span><span class="">  208: 	$text =~ s/\s+\z//;
+</span><span class="">  209: 	return $text;
+</span><span class="">  210: }
+</span><span class="">  211: 
+</span><span class="">  212: # Carp about a delivery failure.  This mustn&#39;t stop the program: a __WARN__
+</span><span class="">  213: # handler can die, and so can joining an exception object into the message.
+</span><span class="">  214: # Pass a copy of $@, which entering the eval clears
+</span><span class="">  215: sub _carp {
+</span><span class="">  216: 	shift;
+</span><span class="">  217: 
+</span><span class="">  218: 	eval {
+</span><span class="">  219: 		local $SIG{__DIE__};
+</span><span class="">  220: 		Carp::carp(@_);
+</span><span class="">  221: 	};
+</span><span class="">  222: 	return;
+</span><span class="">  223: }
+</span><span class="">  224: 
+</span><span class="">  225: # A delivery failed: count it in the logger&#39;s $flag, and tell the other
+</span><span class="">  226: # backends about the first one until a delivery succeeds
+</span><span class="">  227: sub _failed {
+</span><span class="">  228: 	my ($self, $logger, $flag, $event, $why) = @_;
+</span><span class="">  229: 
+</span><span class="">  230: 	$event-&gt;{&#39;failed&#39;}-&gt;($self, $why) unless($logger-&gt;{$flag}++);
+</span><span class="">  231: 	return;
+</span><span class="">  232: }
+</span><span class="">  233: 
+</span><span class="">  234: # A delivery succeeded: if any had failed, say how many messages were lost
+</span><span class="">  235: sub _succeeded {
+</span><span class="">  236: 	my ($self, $logger, $flag, $event, $what) = @_;
+</span><span class="">  237: 
+</span><span class="">  238: 	my $lost = delete($logger-&gt;{$flag}) or return;
+</span><span class="">  239: 	$event-&gt;{&#39;failed&#39;}-&gt;($self, &quot;$what working again: $lost message(s) were not delivered&quot;, &#39;warn&#39;);
+</span><span class="">  240: 	return;
+</span><span class="">  241: }
+</span><span class="">  242: 
+</span><span class="">  243: # ---------------------------------------------------------------------------
+</span><span class="">  244: # _call_logger -- run the program&#39;s own logger (a CODE reference or object)
+</span><span class="">  245: #
+</span><span class="">  246: # Purpose:      A logger that dies must not stop the program, nor keep the
+</span><span class="">  247: #               message from the other backends.
+</span><span class="">  248: # Entry:        $self   -- the backend.
+</span><span class="">  249: #               $logger -- the Log::Abstraction object.
+</span><span class="">  250: #               $event  -- the message being delivered.
+</span><span class="">  251: #               $what   -- what to call the logger in a report.
+</span><span class="">  252: #               $call   -- a code reference that makes the call.
+</span><span class="">  253: # Exit:         Returns nothing.
+</span><span class="">  254: # Side effects: Reports a first failure, and a recovery, through
+</span><span class="">  255: #               $event-&gt;{failed}.
+</span><span class="">  256: #
+</span><span class="">  257: # Pseudocode:
+</span><span class="">  258: #   FUNCTION _call_logger(self, logger, event, what, call)
+</span><span class="">  259: #     (eval, with no __DIE__ handler) call()
+</span><span class="">  260: #     IF it succeeded:
+</span><span class="">  261: #       IF earlier calls had failed: report how many messages were lost
+</span><span class="">  262: #     ELSE:
+</span><span class="">  263: #       IF this is the first failure since a success: report why
+</span><span class="">  264: #       count the failure
+</span><span class="">  265: #   END FUNCTION
+</span><span class="">  266: # ---------------------------------------------------------------------------
+</span><span class="">  267: sub _call_logger {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">268 → 275 → 281</span></span>  268: 	my ($self, $logger, $event, $what, $call) = @_;
+</span><span class="">  269: 
+</span><span class="">  270: 	my $ok = eval {
+</span><span class="">  271: 		local $SIG{__DIE__};
+</span><span class="">  272: 		$call-&gt;();
+</span><span class="">  273: 		1;
+</span><span class="">  274: 	};
+</span><span class="">  275: 	if($ok) {
+</span><span class="">  276: 		$self-&gt;_succeeded($logger, &#39;_logger_failed&#39;, $event, &quot;$what logger&quot;);
+</span><span class="">  277: 	} else {
+</span><span class="">  278: 		my $error = $@;
+</span><span class="">  279: 		$self-&gt;_failed($logger, &#39;_logger_failed&#39;, $event, &quot;$what logger failed: &quot; . $self-&gt;_reason($error));
+</span><span class="">  280: 	}
+</span><span class="">  281: 	return;
+</span><span class="">  282: }
+</span><span class="">  283: 
+</span><span class="">  284: =head1 AUTHOR
+</span><span class="">  285: 
+</span><span class="">  286: Nigel Horne C&lt;njh@nigelhorne.com&gt;
+</span><span class="">  287: 
+</span><span class="">  288: =head1 SEE ALSO
+</span><span class="">  289: 
+</span><span class="">  290: L&lt;Log::Abstraction&gt;
+</span><span class="">  291: 
+</span><span class="">  292: =head1 COPYRIGHT AND LICENSE
+</span><span class="">  293: 
+</span><span class="">  294: Copyright (C) 2025-2026 Nigel Horne
+</span><span class="">  295: 
+</span><span class="">  296: Usage is subject to the GPL2 licence terms.
+</span><span class="">  297: If you use it,
+</span><span class="">  298: please let me know.
+</span><span class="">  299: 
+</span><span class="">  300: =cut
+</span><span class="">  301: 
+</span><span class="">  302: 1;
 </span></pre>
 
 <script>

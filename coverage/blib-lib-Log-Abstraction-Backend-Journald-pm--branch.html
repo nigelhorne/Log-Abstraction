@@ -28,11 +28,12 @@ https://pjcj.net
 <tr><td class="h"><a id="L118">118</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $name eq &quot;&quot; or $name =~ /^(?:MESSAGE|PRIORITY|SYSLOG_IDENTIFIER)$/</td></tr>
 <tr><td class="h"><a id="L126">126</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (eval {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do {
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$self-&gt;_send($self-&gt;{&#39;socket&#39;}, %entry);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;local $SIG{&#39;__DIE__&#39;};
+$self-&gt;_send($self-&gt;{&#39;socket&#39;}, %entry);
 1
 }
 }) { }</td></tr>
-<tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif (not $logger-&gt;{&#39;_journald_failed&#39;}++) { }</td></tr>
+<tr><td class="h"><a id="L130">130</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (not $logger-&gt;{&#39;_journald_failed&#39;}++)</td></tr>
 </table>
 </body>
 </html>
