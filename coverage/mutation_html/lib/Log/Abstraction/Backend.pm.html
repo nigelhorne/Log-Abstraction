@@ -291,7 +291,7 @@ a.intra-dot:hover { color: #7700bb; }
 <button class="toggle" onclick="toggleTheme()">🌙 Toggle Theme</button>
 <h1>lib/Log/Abstraction/Backend.pm</h1>
 <div class="nav"><a href="Backend/Journald.pm.html">⬅ Previous</a> <a href="../../../../index.html">Index</a>
-</div><div class='summary'>
+ <a href="Backend/Object.pm.html">Next ➡</a></div><div class='summary'>
 <strong>Structural Coverage (Approximate)</strong><p>
 TER1 (Statement): 100.00%<br>
 TER2 (Branch): 100.00%<br>
@@ -347,7 +347,7 @@ Approximate LCSAJ segments: 11<br>
 </span><span class="">    6: 
 </span><span class="">    7: use Carp ();
 </span><span class="">    8: 
-</span><span class="">    9: our $VERSION = &#39;0.42&#39;;
+</span><span class="">    9: our $VERSION = &#39;0.43&#39;;
 </span><span class="">   10: 
 </span><span class="">   11: # Carp and croak from a backend report the code that called Log::Abstraction,
 </span><span class="">   12: # not Log::Abstraction itself.  The subclasses trust this package through
@@ -367,7 +367,7 @@ Approximate LCSAJ segments: 11<br>
 </span><span class="">   26: 
 </span><span class="">   27: =head1 VERSION
 </span><span class="">   28: 
-</span><span class="">   29: 0.42
+</span><span class="">   29: 0.43
 </span><span class="">   30: 
 </span><span class="">   31: =head1 DESCRIPTION
 </span><span class="">   32: 
@@ -547,8 +547,8 @@ Approximate LCSAJ segments: 11<br>
 </span><span class="">  206: 	$text =~ s/ at \S[^\n]*? line \d+.*//s;
 </span><span class="">  207: 	$text =~ s/\s*\n\s*/ /g;
 </span><span class="">  208: 	$text =~ s/\s+\z//;
-</span><span class="">  209: 	return $text;
-</span><span class="">  210: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  209: 	return $text;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  210: }
 </span><span class="">  211: 
 </span><span class="">  212: # Carp about a delivery failure.  This mustn&#39;t stop the program: a __WARN__
 </span><span class="">  213: # handler can die, and so can joining an exception object into the message.
@@ -613,8 +613,8 @@ Approximate LCSAJ segments: 11<br>
 </span><span class="">  272: 		$call-&gt;();
 </span><span class="">  273: 		1;
 </span><span class="">  274: 	};
-</span><span class="">  275: 	if($ok) {
-</span><span class="">  276: 		$self-&gt;_succeeded($logger, &#39;_logger_failed&#39;, $event, &quot;$what logger&quot;);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  275: 	if($ok) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  276: 		$self-&gt;_succeeded($logger, &#39;_logger_failed&#39;, $event, &quot;$what logger&quot;);
 </span><span class="">  277: 	} else {
 </span><span class="">  278: 		my $error = $@;
 </span><span class="">  279: 		$self-&gt;_failed($logger, &#39;_logger_failed&#39;, $event, &quot;$what logger failed: &quot; . $self-&gt;_reason($error));
