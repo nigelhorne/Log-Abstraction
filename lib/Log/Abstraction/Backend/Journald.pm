@@ -225,6 +225,11 @@ sub _send :Private {
 		# send() is checked by hand: EMSGSIZE means retry smaller
 		no autodie qw(send);
 
+		# Some systems (Haiku) raise SIGPIPE when nobody is receiving
+		# on the socket, which would kill the program; a failed send is
+		# reported by the return value instead
+		local $SIG{'PIPE'} = 'IGNORE';
+
 		my $limit = $MAX_PAYLOAD;
 		while(1) {
 			last if(defined(send($sock, $fit->($limit), 0, $dest)));
