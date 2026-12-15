@@ -1,6 +1,6 @@
 Revision history for Log-Abstraction
 
-0.43
+0.43	Tue Dec 15 11:07:20 AM EST 2026
 	[ Enhancements ]
 	- The minimum Perl is now 5.16 (was 5.26).
 

@@ -57,7 +57,9 @@ jobs:
       # has 32-bit integers before testing with it
       - name: Build a 32-bit perl and run the tests
         run: |
-          docker run --rm --platform linux/386 -v "$PWD":/src -w /src i386/debian:bookworm bash -euxc '
+          # --network host: with Docker's default bridge the container could
+          # not resolve deb.debian.org, so apt-get found no packages
+          docker run --rm --network host --platform linux/386 -v "$PWD":/src -w /src i386/debian:bookworm bash -euxc '
             apt-get update
             apt-get install -y --no-install-recommends ca-certificates curl gcc libc6-dev make libyaml-dev
             curl -fsSL https://www.cpan.org/src/5.0/perl-5.40.0.tar.gz | tar -xz -C /tmp
