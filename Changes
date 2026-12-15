@@ -1,6 +1,13 @@
 Revision history for Log-Abstraction
 
-0.42
+0.43
+	[ Enhancements ]
+	- The minimum Perl is now 5.16 (was 5.26).
+
+	[ Bug Fixes ]
+	- t/rt_180018.t failed with a Test::Compile older than version 3.
+
+0.42	Thu Dec  3 12:23:42 PM EST 2026
 	[ Incompatibilities ]
 	- A CODE or object logger that dies no longer stops the program: the
 	  failure is reported like a syslog failure, and the other backends
