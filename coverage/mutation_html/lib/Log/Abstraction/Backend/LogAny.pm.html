@@ -350,7 +350,7 @@ Approximate LCSAJ segments: 11<br>
 </span><span class="">    9: use Readonly ();
 </span><span class="">   10: use Scalar::Util ();
 </span><span class="">   11: 
-</span><span class="">   12: our $VERSION = &#39;0.43&#39;;
+</span><span class="">   12: our $VERSION = &#39;0.44&#39;;
 </span><span class="">   13: 
 </span><span class="">   14: # The Log::Any method for each internal level name
 </span><span class="">   15: Readonly::Hash my %METHOD =&gt; (
@@ -371,7 +371,7 @@ Approximate LCSAJ segments: 11<br>
 </span><span class="">   30: 
 </span><span class="">   31: =head1 VERSION
 </span><span class="">   32: 
-</span><span class="">   33: 0.43
+</span><span class="">   33: 0.44
 </span><span class="">   34: 
 </span><span class="">   35: =head1 DESCRIPTION
 </span><span class="">   36: 
@@ -403,7 +403,7 @@ Approximate LCSAJ segments: 11<br>
 </span><span class="">   62: 
 </span><span class="">   63: 	my $self = $class-&gt;SUPER::new(%args);
 </span><span class="">   64: 	$self-&gt;{&#39;proxy&#39;} = $args{&#39;log_any&#39;} if(Scalar::Util::blessed($args{&#39;log_any&#39;}));
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">   65: 	return $self;
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths.">   65: 	return $self;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>

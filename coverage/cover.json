@@ -4,656 +4,667 @@
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026455.42268,
+         "finish" : 1798238448.89845,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1798026428.84074,
-         "version" : "0.43"
+         "start" : 1798238427.81846,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026428.96286,
+         "finish" : 1798238427.91741,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1798026428.96269,
-         "version" : "0.43"
+         "start" : 1798238427.91726,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026429.25599,
+         "finish" : 1798238428.15212,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/00-load.t",
-         "start" : 1798026429.25469,
-         "version" : "0.43"
+         "start" : 1798238428.15093,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026429.63549,
+         "finish" : 1798238428.46097,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/10-compile.t",
-         "start" : 1798026429.63544,
-         "version" : "0.43"
+         "start" : 1798238428.46093,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026429.94114,
+         "finish" : 1798238428.70589,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/20-new.t",
-         "start" : 1798026429.91498,
-         "version" : "0.43"
+         "start" : 1798238428.68913,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026430.5021,
+         "finish" : 1798238429.15447,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/30-basics.t",
-         "start" : 1798026430.47447,
-         "version" : "0.43"
+         "start" : 1798238429.13138,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026431.0953,
+         "finish" : 1798238429.6263,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/backend_options.t",
-         "start" : 1798026431.04358,
-         "version" : "0.43"
+         "start" : 1798238429.58525,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026431.70693,
+         "finish" : 1798238430.08464,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/backends.t",
-         "start" : 1798026431.65775,
-         "version" : "0.43"
+         "start" : 1798238430.05217,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026432.28884,
+         "finish" : 1798238430.52242,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/caller_depth.t",
-         "start" : 1798026432.2777,
-         "version" : "0.43"
+         "start" : 1798238430.51248,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026432.73401,
+         "finish" : 1798238430.86188,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/changes.t",
-         "start" : 1798026432.7337,
-         "version" : "0.43"
+         "start" : 1798238430.86163,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026433.03224,
+         "finish" : 1798238431.09399,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/code.t",
-         "start" : 1798026433.02982,
-         "version" : "0.43"
+         "start" : 1798238431.09144,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026433.46578,
+         "finish" : 1798238431.42362,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/comment-spelling.t",
-         "start" : 1798026433.46544,
-         "version" : "0.43"
+         "start" : 1798238431.42337,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026433.78512,
+         "finish" : 1798238431.66921,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/config_file.t",
-         "start" : 1798026433.69343,
-         "version" : "0.43"
+         "start" : 1798238431.60454,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026435.04974,
+         "finish" : 1798238432.69331,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/edge_cases.t",
-         "start" : 1798026434.31682,
-         "version" : "0.43"
+         "start" : 1798238432.08925,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026435.58518,
+         "finish" : 1798238433.117,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/eof.t",
-         "start" : 1798026435.58487,
-         "version" : "0.43"
+         "start" : 1798238433.11674,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026435.783,
+         "finish" : 1798238433.26957,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/eol.t",
-         "start" : 1798026435.7827,
-         "version" : "0.43"
+         "start" : 1798238433.26931,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026436.00055,
+         "finish" : 1798238433.43496,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/error.t",
-         "start" : 1798026436.00023,
-         "version" : "0.43"
+         "start" : 1798238433.43469,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026436.42924,
+         "finish" : 1798238433.75996,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/extended_tests.t",
-         "start" : 1798026436.31982,
-         "version" : "0.43"
+         "start" : 1798238433.68295,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026437.1614,
+         "finish" : 1798238434.31773,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/file_handles.t",
-         "start" : 1798026436.97804,
-         "version" : "0.43"
+         "start" : 1798238434.18196,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026438.11633,
+         "finish" : 1798238434.90429,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/function.t",
-         "start" : 1798026437.87489,
-         "version" : "0.43"
+         "start" : 1798238434.73914,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026438.86734,
+         "finish" : 1798238435.46065,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/high_levels.t",
-         "start" : 1798026438.84653,
-         "version" : "0.43"
+         "start" : 1798238435.4438,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026439.61232,
+         "finish" : 1798238435.99621,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/integration.t",
-         "start" : 1798026439.40929,
-         "version" : "0.43"
+         "start" : 1798238435.9095,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026440.29197,
+         "finish" : 1798238436.49654,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/is_level.t",
-         "start" : 1798026440.24104,
-         "version" : "0.43"
+         "start" : 1798238436.46275,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026440.8432,
+         "finish" : 1798238436.91877,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/journald.t",
-         "start" : 1798026440.76187,
-         "version" : "0.43"
+         "start" : 1798238436.85456,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026441.40337,
+         "finish" : 1798238437.35769,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/journald_emsgsize.t",
-         "start" : 1798026441.39023,
-         "version" : "0.43"
+         "start" : 1798238437.34622,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026441.96044,
+         "finish" : 1798238437.80732,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/json_format.t",
-         "start" : 1798026441.93286,
-         "version" : "0.43"
+         "start" : 1798238437.78334,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026442.40529,
+         "finish" : 1798238438.15882,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/kwalitee.t",
-         "start" : 1798026442.40498,
-         "version" : "0.43"
+         "start" : 1798238438.15857,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026442.72065,
+         "finish" : 1798238438.40254,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/locales.t",
-         "start" : 1798026442.69969,
-         "version" : "0.43"
+         "start" : 1798238438.38584,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026443.18793,
+         "finish" : 1798238438.76304,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/log_any_adapter.t",
-         "start" : 1798026443.18759,
-         "version" : "0.43"
+         "start" : 1798238438.76277,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026443.39125,
+         "finish" : 1798238438.91911,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/manifest.t",
-         "start" : 1798026443.39094,
-         "version" : "0.43"
+         "start" : 1798238438.91885,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026443.73254,
+         "finish" : 1798238439.17451,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/mutant_killers.t",
-         "start" : 1798026443.69315,
-         "version" : "0.43"
+         "start" : 1798238439.1443,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026444.30323,
+         "finish" : 1798238439.5956,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/namespace.t",
-         "start" : 1798026444.2959,
-         "version" : "0.43"
+         "start" : 1798238439.58968,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026444.77206,
+         "finish" : 1798238439.92392,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/pod-cm.t",
-         "start" : 1798026444.77174,
-         "version" : "0.43"
+         "start" : 1798238439.92367,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026444.97482,
+         "finish" : 1798238440.07099,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/pod-coverage.t",
-         "start" : 1798026444.9745,
-         "version" : "0.43"
+         "start" : 1798238440.07073,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026445.17442,
+         "finish" : 1798238440.21924,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/pod-synopsis.t",
-         "start" : 1798026445.1741,
-         "version" : "0.43"
+         "start" : 1798238440.21898,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026445.37354,
+         "finish" : 1798238440.37274,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/pod.t",
-         "start" : 1798026445.37323,
-         "version" : "0.43"
+         "start" : 1798238440.37248,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026446.97796,
+         "finish" : 1798238441.82338,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/private_runtime.t",
-         "start" : 1798026445.5999,
-         "version" : "0.43"
+         "start" : 1798238440.53906,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026445.79423,
+         "finish" : 1798238440.68703,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/qSLBHxSpNn/child1.pl",
-         "start" : 1798026445.72368,
-         "version" : "0.43"
+         "run" : "/tmp/hhQkdEXg4W/child1.pl",
+         "start" : 1798238440.63301,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026446.25029,
+         "finish" : 1798238441.03114,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/qSLBHxSpNn/child2.pl",
-         "start" : 1798026446.18074,
-         "version" : "0.43"
+         "run" : "/tmp/hhQkdEXg4W/child2.pl",
+         "start" : 1798238440.97817,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026446.71892,
+         "finish" : 1798238441.47606,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/qSLBHxSpNn/child3.pl",
-         "start" : 1798026446.71767,
-         "version" : "0.43"
+         "run" : "/tmp/hhQkdEXg4W/child3.pl",
+         "start" : 1798238441.4724,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026447.30187,
+         "finish" : 1798238442.18854,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/producers.t",
-         "start" : 1798026447.29123,
-         "version" : "0.43"
+         "start" : 1798238442.17858,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026447.88416,
+         "finish" : 1798238442.67825,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/redact.t",
-         "start" : 1798026447.84559,
-         "version" : "0.43"
+         "start" : 1798238442.64522,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026448.49226,
+         "finish" : 1798238443.16277,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/regressions.t",
-         "start" : 1798026448.44619,
-         "version" : "0.43"
+         "start" : 1798238443.1261,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026449.10476,
+         "finish" : 1798238443.63948,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/rotation.t",
-         "start" : 1798026449.05411,
-         "version" : "0.43"
+         "start" : 1798238443.60365,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026449.8734,
+         "finish" : 1798238444.2313,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/rt_178070.t",
-         "start" : 1798026449.66014,
-         "version" : "0.43"
+         "start" : 1798238444.06124,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026449.82636,
+         "finish" : 1798238444.19247,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/k0VtbRW5Hi/child1.pl",
-         "start" : 1798026449.78917,
-         "version" : "0.43"
+         "run" : "/tmp/krDgrsbDsq/child1.pl",
+         "start" : 1798238444.162,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026451.22951,
+         "finish" : 1798238445.33524,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/rt_180018.t",
-         "start" : 1798026450.40621,
-         "version" : "0.43"
+         "start" : 1798238444.66165,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026450.57573,
+         "finish" : 1798238444.79906,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/atxKfb_jms/child1.pl",
-         "start" : 1798026450.53544,
-         "version" : "0.43"
+         "run" : "/tmp/MwGhjNraK8/child1.pl",
+         "start" : 1798238444.76622,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026450.81517,
+         "finish" : 1798238444.99758,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/8HyxdSAgBV/child2.pl",
-         "start" : 1798026450.74542,
-         "version" : "0.43"
+         "run" : "/tmp/q19QIPLlps/child2.pl",
+         "start" : 1798238444.9376,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026451.19335,
+         "finish" : 1798238445.3051,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/8HyxdSAgBV/child3.pl",
-         "start" : 1798026451.1929,
-         "version" : "0.43"
+         "run" : "/tmp/q19QIPLlps/child3.pl",
+         "start" : 1798238445.3047,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026451.78859,
+         "finish" : 1798238445.78219,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/rt_181461.t",
-         "start" : 1798026451.77332,
-         "version" : "0.43"
+         "start" : 1798238445.76758,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026452.18649,
+         "finish" : 1798238446.13939,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/sendmail.t",
-         "start" : 1798026452.18644,
-         "version" : "0.43"
+         "start" : 1798238446.13935,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026452.3434,
+         "finish" : 1798238446.27354,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/sendmail_async.t",
-         "start" : 1798026452.34325,
-         "version" : "0.43"
+         "start" : 1798238446.27346,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026452.49216,
+         "finish" : 1798238446.39318,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/sendmail_digest.t",
-         "start" : 1798026452.4921,
-         "version" : "0.43"
+         "start" : 1798238446.39314,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026452.81883,
+         "finish" : 1798238446.51674,
+         "name" : "Log-Abstraction",
+         "perl" : "5.40.5",
+         "run" : "t/sendmail_dkim.t",
+         "start" : 1798238446.51666,
+         "version" : "0.44"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Logging Abstraction Layer",
+         "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
+         "finish" : 1798238446.78066,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/structured_fields.t",
-         "start" : 1798026452.78029,
-         "version" : "0.43"
+         "start" : 1798238446.75044,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026453.39026,
+         "finish" : 1798238447.23934,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/subclass.t",
-         "start" : 1798026453.37158,
-         "version" : "0.43"
+         "start" : 1798238447.22491,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026453.92657,
+         "finish" : 1798238447.66851,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/syslog.t",
-         "start" : 1798026453.92408,
-         "version" : "0.43"
+         "start" : 1798238447.66625,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026454.46772,
+         "finish" : 1798238448.11238,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/timestamp.t",
-         "start" : 1798026454.37429,
-         "version" : "0.43"
+         "start" : 1798238448.03618,
+         "version" : "0.44"
       },
       {
          "OS" : "linux",
          "abstract" : "Logging Abstraction Layer",
          "dir" : "/home/runner/work/Log-Abstraction/Log-Abstraction",
-         "finish" : 1798026455.07933,
+         "finish" : 1798238448.61968,
          "name" : "Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/unit.t",
-         "start" : 1798026454.93023,
-         "version" : "0.43"
+         "start" : 1798238448.48916,
+         "version" : "0.44"
       }
    ],
    "summary" : {
-      "/tmp/qSLBHxSpNn/child1.pl" : {},
-      "/tmp/qSLBHxSpNn/child2.pl" : {},
-      "/tmp/qSLBHxSpNn/child3.pl" : {},
+      "/tmp/hhQkdEXg4W/child1.pl" : {},
+      "/tmp/hhQkdEXg4W/child2.pl" : {},
+      "/tmp/hhQkdEXg4W/child3.pl" : {},
       "Total" : {
          "branch" : {
             "covered" : 96,
@@ -670,22 +681,22 @@
             "uncoverable" : 0
          },
          "statement" : {
-            "covered" : 601,
+            "covered" : 607,
             "error" : 35,
-            "percentage" : 94.496855345912,
-            "total" : 636
+            "percentage" : 94.5482866043614,
+            "total" : 642
          },
          "subroutine" : {
-            "covered" : 155,
+            "covered" : 157,
             "error" : 3,
-            "percentage" : 98.1012658227848,
-            "total" : 158
+            "percentage" : 98.125,
+            "total" : 160
          },
          "total" : {
-            "covered" : 888,
+            "covered" : 896,
             "error" : 82,
-            "percentage" : 91.5463917525773,
-            "total" : 970,
+            "percentage" : 91.6155419222904,
+            "total" : 978,
             "uncoverable" : 0
          }
       },
@@ -705,22 +716,22 @@
             "uncoverable" : 0
          },
          "statement" : {
-            "covered" : 292,
+            "covered" : 298,
             "error" : 9,
-            "percentage" : 97.0099667774086,
-            "total" : 301
+            "percentage" : 97.0684039087948,
+            "total" : 307
          },
          "subroutine" : {
-            "covered" : 79,
+            "covered" : 81,
             "error" : 1,
-            "percentage" : 98.75,
-            "total" : 80
+            "percentage" : 98.780487804878,
+            "total" : 82
          },
          "total" : {
-            "covered" : 426,
+            "covered" : 434,
             "error" : 22,
-            "percentage" : 95.0892857142857,
-            "total" : 448,
+            "percentage" : 95.1754385964912,
+            "total" : 456,
             "uncoverable" : 0
          }
       },

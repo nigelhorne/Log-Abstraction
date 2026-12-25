@@ -347,7 +347,7 @@ Approximate LCSAJ segments: 11<br>
 </span><span class="">    6: 
 </span><span class="">    7: use parent &#39;Log::Abstraction::Backend&#39;;
 </span><span class="">    8: 
-</span><span class="">    9: our $VERSION = &#39;0.43&#39;;
+</span><span class="">    9: our $VERSION = &#39;0.44&#39;;
 </span><span class="">   10: 
 </span><span class="">   11: =head1 NAME
 </span><span class="">   12: 
@@ -355,7 +355,7 @@ Approximate LCSAJ segments: 11<br>
 </span><span class="">   14: 
 </span><span class="">   15: =head1 VERSION
 </span><span class="">   16: 
-</span><span class="">   17: 0.43
+</span><span class="">   17: 0.44
 </span><span class="">   18: 
 </span><span class="">   19: =head1 DESCRIPTION
 </span><span class="">   20: 
@@ -363,47 +363,49 @@ Approximate LCSAJ segments: 11<br>
 </span><span class="">   22: a C&lt;format&gt;, the formatted line) is emailed, unless C&lt;min_interval&gt; seconds
 </span><span class="">   23: have not passed since the last email; then it is dropped, or with
 </span><span class="">   24: C&lt;digest&gt; held for the next email.  Log::Abstraction does the sending and
-</span><span class="">   25: holds the throttle and digest state, which C&lt;flush()&gt; also uses.
-</span><span class="">   26: 
-</span><span class="">   27: For use by L&lt;Log::Abstraction&gt; only; see L&lt;Log::Abstraction::Backend&gt;.
+</span><span class="">   25: holds the throttle and digest state, which C&lt;flush()&gt; also uses.  Emails are
+</span><span class="">   26: DKIM-signed when the C&lt;sendmail&gt; hash has a C&lt;dkim&gt; sub-hash; see
+</span><span class="">   27: L&lt;Log::Abstraction&gt;.
 </span><span class="">   28: 
-</span><span class="">   29: =head1 METHODS
+</span><span class="">   29: For use by L&lt;Log::Abstraction&gt; only; see L&lt;Log::Abstraction::Backend&gt;.
 </span><span class="">   30: 
-</span><span class="">   31: =head2 emit
+</span><span class="">   31: =head1 METHODS
 </span><span class="">   32: 
-</span><span class="">   33:   $backend-&gt;emit($logger, $event);
+</span><span class="">   33: =head2 emit
 </span><span class="">   34: 
-</span><span class="">   35: =cut
+</span><span class="">   35:   $backend-&gt;emit($logger, $event);
 </span><span class="">   36: 
-</span><span class="">   37: sub emit {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">38 → 45 → 52</span></span>   38: 	my ($self, $logger, $event) = @_;
-</span><span class="">   39: 
-</span><span class="">   40: 	my $sm = $self-&gt;{&#39;sendmail&#39;};
-</span><span class="">   41: 	my $body = $self-&gt;text($event, $event-&gt;{&#39;text&#39;});
-</span><span class="">   42: 
-</span><span class="">   43: 	# Honour the minimum-interval throttle
-</span><span class="">   44: 	my $throttled = 0;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">   45: 	if(my $interval = $sm-&gt;{&#39;min_interval&#39;}) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">   46: 		my $last = $logger-&gt;{&#39;_last_email_sent&#39;};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">   47: 		$throttled = defined($last) &amp;&amp; ((time() - $last) &lt; $interval);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">   48: 	}
-</span><span class="">   49: 
-</span><span class="">   50: 	# A report that another backend failed gets through, but only once per
-</span><span class="">   51: 	# interval, so that a flapping destination can&#39;t flood
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">52 → 52 → 62</span></span>   52: 	if($throttled &amp;&amp; $event-&gt;{&#39;urgent&#39;}) {
+</span><span class="">   37: =cut
+</span><span class="">   38: 
+</span><span class="">   39: sub emit {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">40 → 47 → 54</span></span>   40: 	my ($self, $logger, $event) = @_;
+</span><span class="">   41: 
+</span><span class="">   42: 	my $sm = $self-&gt;{&#39;sendmail&#39;};
+</span><span class="">   43: 	my $body = $self-&gt;text($event, $event-&gt;{&#39;text&#39;});
+</span><span class="">   44: 
+</span><span class="">   45: 	# Honour the minimum-interval throttle
+</span><span class="">   46: 	my $throttled = 0;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">   47: 	if(my $interval = $sm-&gt;{&#39;min_interval&#39;}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">   48: 		my $last = $logger-&gt;{&#39;_last_email_sent&#39;};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">   49: 		$throttled = defined($last) &amp;&amp; ((time() - $last) &lt; $interval);
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">   50: 	}
+</span><span class="">   51: 
+</span><span class="">   52: 	# A report that another backend failed gets through, but only once per
+</span><span class="">   53: 	# interval, so that a flapping destination can&#39;t flood
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">54 → 54 → 64</span></span>   54: 	if($throttled &amp;&amp; $event-&gt;{&#39;urgent&#39;}) {
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
-				<li><b>COND_INV_52_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
+				<li><b>COND_INV_54_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">   53: 		my $last = $logger-&gt;{&#39;_last_report_email&#39;};
-</span><span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one). Mutation survived. Add targeted tests to validate this branch.">   54: 		if(!defined($last) || ((time() - $last) &gt;= $sm-&gt;{&#39;min_interval&#39;})) {
+<span class="">   55: 		my $last = $logger-&gt;{&#39;_last_report_email&#39;};
+</span><span class="survived-3 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch. Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">   56: 		if(!defined($last) || ((time() - $last) &gt;= $sm-&gt;{&#39;min_interval&#39;})) {
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 4, Killed: 0, Survived: 4)</summary>
 					<ul>
-				<li><b>NUM_BOUNDARY_54_43_&gt;: Numeric boundary flip &gt;= to &gt;</b><br>HIGH: Likely missing edge-case test (boundary value)
+				<li><b>NUM_BOUNDARY_56_43_&gt;: Numeric boundary flip &gt;= to &gt;</b><br>HIGH: Likely missing edge-case test (boundary value)
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -411,7 +413,7 @@ Approximate LCSAJ segments: 11<br>
 is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
-							</li><li><b>NUM_BOUNDARY_54_43_&lt;: Numeric boundary flip &gt;= to &lt;</b><br>HIGH: Likely missing edge-case test (boundary value)
+							</li><li><b>NUM_BOUNDARY_56_43_&lt;: Numeric boundary flip &gt;= to &lt;</b><br>HIGH: Likely missing edge-case test (boundary value)
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -419,7 +421,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
-							</li><li><b>NUM_BOUNDARY_54_43_&lt;=: Numeric boundary flip &gt;= to &lt;=</b><br>HIGH: Likely missing edge-case test (boundary value)
+							</li><li><b>NUM_BOUNDARY_56_43_&lt;=: Numeric boundary flip &gt;= to &lt;=</b><br>HIGH: Likely missing edge-case test (boundary value)
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -427,41 +429,41 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
-							</li><li><b>COND_INV_54_3: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
+							</li><li><b>COND_INV_56_3: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">   55: 			$throttled = 0;
-</span><span class="">   56: 			$logger-&gt;{&#39;_last_report_email&#39;} = time();
-</span><span class="">   57: 		}
-</span><span class="">   58: 	}
-</span><span class="">   59: 
-</span><span class="">   60: 	# A throttled message is dropped, or with digest held for the next
-</span><span class="">   61: 	# email.  A failed send doesn&#39;t stop the other backends (it carps)
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">62 → 62 → 0</span></span>   62: 	if(!$throttled) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">   63: 		$event-&gt;{&#39;send_email&#39;}-&gt;($sm, $body);
-</span><span class="">   64: 	} elsif($sm-&gt;{&#39;digest&#39;}) {
-</span><span class="">   65: 		$event-&gt;{&#39;hold_email&#39;}-&gt;($sm, $body);
-</span><span class="">   66: 	}
-</span><span class="">   67: }
-</span><span class="">   68: 
-</span><span class="">   69: =head1 AUTHOR
+<span class="">   57: 			$throttled = 0;
+</span><span class="">   58: 			$logger-&gt;{&#39;_last_report_email&#39;} = time();
+</span><span class="">   59: 		}
+</span><span class="">   60: 	}
+</span><span class="">   61: 
+</span><span class="">   62: 	# A throttled message is dropped, or with digest held for the next
+</span><span class="">   63: 	# email.  A failed send doesn&#39;t stop the other backends (it carps)
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">64 → 64 → 0</span></span>   64: 	if(!$throttled) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">   65: 		$event-&gt;{&#39;send_email&#39;}-&gt;($sm, $body);
+</span><span class="">   66: 	} elsif($sm-&gt;{&#39;digest&#39;}) {
+</span><span class="">   67: 		$event-&gt;{&#39;hold_email&#39;}-&gt;($sm, $body);
+</span><span class="">   68: 	}
+</span><span class="">   69: }
 </span><span class="">   70: 
-</span><span class="">   71: Nigel Horne C&lt;njh@nigelhorne.com&gt;
+</span><span class="">   71: =head1 AUTHOR
 </span><span class="">   72: 
-</span><span class="">   73: =head1 SEE ALSO
+</span><span class="">   73: Nigel Horne C&lt;njh@nigelhorne.com&gt;
 </span><span class="">   74: 
-</span><span class="">   75: L&lt;Log::Abstraction&gt;, L&lt;Log::Abstraction::Backend&gt;
+</span><span class="">   75: =head1 SEE ALSO
 </span><span class="">   76: 
-</span><span class="">   77: =head1 COPYRIGHT AND LICENSE
+</span><span class="">   77: L&lt;Log::Abstraction&gt;, L&lt;Log::Abstraction::Backend&gt;
 </span><span class="">   78: 
-</span><span class="">   79: Copyright (C) 2025-2026 Nigel Horne
+</span><span class="">   79: =head1 COPYRIGHT AND LICENSE
 </span><span class="">   80: 
-</span><span class="">   81: Usage is subject to the GPL2 licence terms.
-</span><span class="">   82: If you use it,
-</span><span class="">   83: please let me know.
-</span><span class="">   84: 
-</span><span class="">   85: =cut
+</span><span class="">   81: Copyright (C) 2025-2026 Nigel Horne
+</span><span class="">   82: 
+</span><span class="">   83: Usage is subject to the GPL2 licence terms.
+</span><span class="">   84: If you use it,
+</span><span class="">   85: please let me know.
 </span><span class="">   86: 
-</span><span class="">   87: 1;
+</span><span class="">   87: =cut
+</span><span class="">   88: 
+</span><span class="">   89: 1;
 </span></pre>
 
 <script>
