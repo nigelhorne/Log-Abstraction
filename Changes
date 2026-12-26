@@ -1,6 +1,6 @@
 Revision history for Log-Abstraction
 
-0.44	Not Released
+0.44	Fri Dec 25 07:20:01 PM EST 2026
 	[ Enhancements ]
 	- The sendmail backend can DKIM-sign its emails.  Give the sendmail
 	  hash a dkim hash with domain, selector and keyfile.  Mail::DKIM is
